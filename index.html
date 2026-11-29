@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proflyder — Станислав, платформенный инженер</title>
+  <meta name="description" content="Proflyder (Станислав): платформенный инженер, 6 лет в Android, 2 года в инфраструктуре и DevOps.">
+  <meta name="theme-color" content="#0c0824">
+  <meta property="og:title" content="Proflyder — Stanislav, platform engineer">
+  <meta property="og:description" content="Platform engineer. Android, infrastructure, DevOps.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var lang = saved || ((navigator.language || 'ru').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en');
+      document.documentElement.lang = lang;
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">К содержимому</a>
+
+  <header class="bar">
+    <a class="mono-sign" href="#top" aria-label="Proflyder">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 31V9h8.5a6.5 6.5 0 0 1 0 13H13"/></svg>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#stack" data-i18n="nav.stack">Стек</a>
+      <a href="#monorepo" data-i18n="nav.monorepo">Монорепо</a>
+      <a href="#repos" data-i18n="nav.repos">Репозитории</a>
+      <a href="#life" data-i18n="nav.life">Вне работы</a>
+      <a href="#contact" data-i18n="nav.contact">Связаться</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <canvas class="city" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <h1 class="sign" data-i18n-split="handle">Proflyder</h1>
+        <div class="plate">
+        <p class="role"><span class="who" data-i18n="name">Станислав</span><span class="sep" aria-hidden="true">/</span><span data-i18n="role">Платформенный инженер</span></p>
+        <p class="bio" data-i18n="bio">6 лет в Android-разработке, последние 2 года занимаюсь инфраструктурой и DevOps. Берусь за интересные задачи независимо от платформы и языка.</p>
+        <p class="route" aria-label="android, platform, anything">
+          <span>android</span><i aria-hidden="true"></i><span>platform</span><i aria-hidden="true"></i><span>anything</span>
+        </p>
+        <ul class="links">
+          <li><a href="https://github.com/proflyder" rel="me noopener" target="_blank">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>GitHub</a></li>
+          <li><a href="https://t.me/proflyder" rel="me noopener" target="_blank">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Telegram</a></li>
+          <li><a href="https://www.linkedin.com/in/proflyder" rel="me noopener" target="_blank">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><path d="M2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a></li>
+        </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="stack" aria-labelledby="stack-h">
+      <h2 id="stack-h" data-i18n="stack.h">Стек</h2>
+      <p class="lead" data-i18n="stack.lead">Чем пользуюсь в работе и дома. Начинал с Android, сейчас больше живу в инфраструктуре.</p>
+      <div class="district" id="district"></div>
+    </section>
+
+    <section class="block mono" id="monorepo" aria-labelledby="mono-h">
+      <div class="mono-head">
+        <h2 id="mono-h"><a href="https://github.com/proflyder/monorepo" target="_blank" rel="noopener">monorepo</a></h2>
+        <p class="mono-stats" id="mono-stats" aria-live="polite"></p>
+      </div>
+      <p class="lead wide" data-i18n="mono.lead">Мой домашний стенд как код. Proxmox, K3s и Flux GitOps, CI на Bazel и GitHub Actions, около 15 своих сервисов на Rust, Android-клиент на Kotlin и голосовой ассистент на Яндекс Станции со своим wake word.</p>
+
+      <ol class="pipeline" aria-label="Delivery pipeline">
+        <li><b>Pull request</b><span data-i18n="pipe.pr">squash, только через PR</span></li>
+        <li><b>ci-ok</b><span>Bazel · GitHub Actions</span></li>
+        <li><b>deploy-home</b><span data-i18n="pipe.pin">пинует digest'ы образов</span></li>
+        <li><b>Flux</b><span data-i18n="pipe.flux">применяет в кластер</span></li>
+        <li><b>K3s</b><span data-i18n="pipe.k3s">сервисы обновлены</span></li>
+      </ol>
+      <p class="note" data-i18n="pipe.note">У CI нет входящего доступа в кластер: кластер сам забирает изменения.</p>
+
+      <div class="rack">
+        <div class="host">
+          <h3>Proxmox</h3>
+          <div class="vm vm-ha"><b>HAOS VM</b><span>Home Assistant · Music Assistant · Matter</span></div>
+          <div class="vm vm-k3s"><b>K3s VM</b><span>STT/TTS · voice-proxy · agent-host · scheduler · mcp-gateway · OpenBao · Vaultwarden · Nexus · observability</span></div>
+          <div class="vm vm-vpn"><b>CT 102</b><span>WireGuard · ocserv</span></div>
+        </div>
+        <div class="edge">
+          <div class="vm vm-station"><b data-i18n="rack.station">Яндекс Станция Midi</b><span data-i18n="rack.stationd">Pulsar на Rust (armhf), wake word «Рикардо», BLE gateway</span></div>
+          <div class="vm vm-phone"><b>Android</b><span>dev.proflyder.home · Kotlin</span></div>
+        </div>
+      </div>
+
+      <ul class="parts">
+        <li><h3>Pulsar</h3><p data-i18n="part.pulsar">Голосовой ассистент прямо на станции: свой wake word, связка с Home Assistant.</p><small>Rust · armhf · BLE</small></li>
+        <li><h3 data-i18n="part.androidh">Android-клиент</h3><p data-i18n="part.android">Приложение для управления домом и пушей.</p><small>Kotlin · Compose · Room</small></li>
+        <li><h3>Platform</h3><p data-i18n="part.platform">CI, сборка, деплой и проверки качества для всего репозитория.</p><small>Bazel · GitHub Actions · mise · Gitleaks</small></li>
+        <li><h3 data-i18n="part.servicesh">Сервисы</h3><p data-i18n="part.services">scheduler, mcp-gateway, secrets-gateway, voice-proxy, intercom, currency-bot и другие.</p><small>Rust · Tokio · Axum · gRPC</small></li>
+        <li><h3 data-i18n="part.neth">Сеть</h3><p data-i18n="part.net">Свой VPN, сегментация и доступ снаружи через Cloudflare.</p><small>WireGuard · ocserv · Cloudflare</small></li>
+      </ul>
+    </section>
+
+    <section class="block" id="repos" aria-labelledby="repos-h">
+      <h2 id="repos-h" data-i18n="repos.h">Репозитории</h2>
+      <p class="lead" data-i18n="repos.lead">Публичные репозитории с GitHub. Новые появляются здесь сами.</p>
+      <ul class="storefront" id="repo-list" aria-live="polite"></ul>
+      <div id="contrib" hidden>
+        <h3 class="sub" data-i18n="contrib.h">Контрибьюты</h3>
+        <ul class="storefront" id="contrib-list"></ul>
+      </div>
+    </section>
+
+    <section class="block" id="life" aria-labelledby="life-h">
+      <h2 id="life-h" data-i18n="life.h">Вне работы</h2>
+      <ul class="hobbies">
+        <li><h3 data-i18n="h.lab">Домашняя лаборатория</h3><p data-i18n="h.labd">Свой сервер на Proxmox, K3s и GitOps дома, голосовой ассистент со своим wake word.</p></li>
+        <li><h3 data-i18n="h.auto">Автоматизация и устройства</h3><p data-i18n="h.autod">Люблю всё автоматизировать и разбираться в железе и софте интересных устройств.</p></li>
+        <li><h3 data-i18n="h.hw">Железо</h3><p data-i18n="h.hwd">Компьютеры, телефоны и любая техника, которую можно разобрать и настроить.</p></li>
+        <li><h3 data-i18n="h.music">Музыка</h3><p data-i18n="h.musicd">Начинаю изучать музыку.</p></li>
+        <li><h3 data-i18n="h.games">Игры</h3><p data-i18n="h.gamesd">Сюжетные игры: Elden Ring, Metro, The Witcher.</p></li>
+      </ul>
+    </section>
+
+    <section class="block contact" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h" class="sign sign-small" data-i18n="contact.h">Связаться</h2>
+      <p class="lead" data-i18n="contact.lead">Пиши, если есть интересная задача или просто хочется обсудить железо.</p>
+      <ul class="links big">
+        <li><a href="https://t.me/proflyder" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>@proflyder</a></li>
+        <li><a href="#" id="mail" data-u="proflyder" data-d="gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg><span>email</span></a></li>
+        <li><a href="https://github.com/proflyder" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>github.com/proflyder</a></li>
+        <li><a href="https://www.linkedin.com/in/proflyder" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><path d="M2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p><span class="open" data-i18n="foot.open">открыто 24/7</span> · Proflyder · <span id="year"></span></p>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/city.js"></script>
+</body>
+</html>
