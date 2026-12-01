@@ -48,6 +48,21 @@
     <section>
       <h2>Опыт работы</h2>
 
+      <div class="job">
+        <div class="job-head"><h3>Компания X</h3><span class="when">2025 — н.в.</span></div>
+        <p class="role">Platform Engineer</p>
+        <p class="ctx">Платформа мобильной разработки в крупном продукте.</p>
+        <ul>
+          <li>Довёл до продакшена автоматизированную доставку для нескольких команд: регулярные релизы SDK, автоматические релизы общего модуля в несколько приложений, QA-сборки, автоматическая отправка в бету и сторы с фазами релиза.</li>
+          <li>Спроектировал оркестрацию релизов с учётом гонок между ручными и автоматическими действиями: идемпотентная публикация, гейты, которые могут только блокировать; решения проходили ADR и согласование с QA и смежными командами.</li>
+          <li>Централизовал секреты CI: около 200 копий из 8 репозиториев перенесены в централизованное хранилище с короткоживущими учётными данными, копии удалены, ключи подписи вынесены в защищённое окружение.</li>
+          <li>Повысил надёжность и снизил стоимость CI: вывел сборки из регулярных падений по памяти, подобрал размеры раннеров (+38% к плотности упаковки, −11% машино-часов на задачу), вместе с коллегой сократили медиану проверок PR с 31 до 19 минут и очередь слияния с 39 до 16 минут.</li>
+          <li>Заменил рассылку команд единым диспетчером событий: минус около 37 тысяч лишних запусков задач в месяц.</li>
+          <li>Каждый пайплайн запускаю с алертами и документацией; дашборды как код; ежемесячные отчёты по метрикам CI/CD для мобильного сообщества.</li>
+        </ul>
+      </div>
+
+
 
       <div class="job">
         <div class="job-head"><h3>DAR (Dar-Tech)</h3><span class="when">Август 2023 — Сентябрь 2025</span></div>
@@ -141,6 +156,20 @@
 
     <section>
       <h2>Experience</h2>
+
+      <div class="job">
+        <div class="job-head"><h3>Company X</h3><span class="when">2025 — present</span></div>
+        <p class="role">Platform Engineer</p>
+        <p class="ctx">Mobile development platform in a large consumer product.</p>
+        <ul>
+          <li>Took automated delivery for several teams to production: regular SDK releases, automatic releases of a shared module into several apps, QA builds, automated beta and store submission with release phases.</li>
+          <li>Designed release orchestration around races between manual and automatic actions: idempotent publishing, gates that can only block; decisions went through ADRs and alignment with QA and neighbouring teams.</li>
+          <li>Centralized CI secrets: about 200 copies across 8 repositories moved to a central store with short-lived credentials, copies deleted, signing keys moved behind a protected environment.</li>
+          <li>Made CI more reliable and cheaper: ended recurring out-of-memory build failures, right-sized runners (+38% packing density, −11% machine-hours per job), together with a colleague cut the PR check median from 31 to 19 min and the merge queue from 39 to 16 min.</li>
+          <li>Replaced per-command fan-out with a single event dispatcher: about 37k fewer job starts a month.</li>
+          <li>Every pipeline ships with alerts and documentation; dashboards as code; monthly CI/CD metrics reports for the mobile community.</li>
+        </ul>
+      </div>
 
 
       <div class="job">
