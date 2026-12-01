@@ -3,11 +3,12 @@ window.I18N = {
   ru: {
     title: 'Proflyder — Станислав, платформенный инженер',
     skip: 'К содержимому',
+    'aria.nav': 'Разделы', 'aria.lang': 'Язык', 'aria.pipeline': 'Конвейер доставки', 'aria.route': 'android, платформа, что угодно',
     'nav.stack': 'Стек', 'nav.monorepo': 'Монорепо', 'nav.work': 'Проекты', 'nav.repos': 'Репозитории', 'nav.life': 'Вне работы', 'nav.contact': 'Связаться',
     handle: 'Proflyder',
     name: 'Станислав',
     role: 'Платформенный инженер',
-    bio: '6 лет в Android-разработке, последние 2 года занимаюсь инфраструктурой и DevOps. Берусь за интересные задачи независимо от платформы и языка.',
+    bio: 'Около 8 лет в разработке, из них почти 6 — коммерческий Android. Последние пару лет занимаюсь инфраструктурой, платформой и DevOps. Берусь за интересные задачи независимо от платформы и языка.',
     'stack.h': 'Стек',
     'stack.lead': 'Чем пользуюсь в работе и дома. Начинал с Android, сейчас больше живу в инфраструктуре.',
     'mono.lead': 'Мой домашний стенд как код. Proxmox, K3s и Flux GitOps, CI на Bazel и GitHub Actions, около 15 своих сервисов на Rust, Android-клиент на Kotlin и голосовой ассистент на Яндекс Станции со своим wake word.',
@@ -19,6 +20,7 @@ window.I18N = {
     'rack.station': 'Яндекс Станция Midi',
     'rack.stationd': 'Pulsar на Rust (armhf), wake word «Рикардо», BLE gateway',
     'part.pulsar': 'Голосовой ассистент прямо на станции: свой wake word, связка с Home Assistant.',
+    'part.platformh': 'Платформа',
     'part.androidh': 'Android-клиент',
     'part.android': 'Приложение для управления домом и пушей.',
     'part.platform': 'CI, сборка, деплой и проверки качества для всего репозитория.',
@@ -50,20 +52,21 @@ window.I18N = {
     'contact.lead': 'Пиши, если есть интересная задача или просто хочется обсудить железо.',
     'foot.open': 'открыто 24/7',
     groups: {
-      lang: 'Языки', mobile: 'Mobile', build: 'Сборка и CI/CD', k8s: 'Kubernetes и GitOps', cloud: 'Облако и IaC',
-      backend: 'Backend', sec: 'Секреты и безопасность', net: 'Сеть', obs: 'Наблюдаемость', os: 'ОС', home: 'Умный дом и голос'
+      lang: 'Языки', mobile: 'Мобильная разработка', build: 'Сборка и CI/CD', k8s: 'Kubernetes и GitOps', cloud: 'Облако и IaC',
+      backend: 'Бэкенд', sec: 'Секреты и безопасность', net: 'Сеть', obs: 'Наблюдаемость', os: 'ОС', home: 'Умный дом и голос'
     },
     netTags: ['WireGuard', 'ocserv', 'Файрволы', 'Сегментация сети', 'Безопасность'],
-    desc: 'Proflyder (Станислав): платформенный инженер, 6 лет в Android, 2 года в инфраструктуре и DevOps.'
+    desc: 'Proflyder (Станислав): платформенный инженер, около 8 лет в разработке, почти 6 в Android, последние пару лет — инфраструктура и DevOps.'
   },
   en: {
     title: 'Proflyder — Stanislav, platform engineer',
     skip: 'Skip to content',
+    'aria.nav': 'Sections', 'aria.lang': 'Language', 'aria.pipeline': 'Delivery pipeline', 'aria.route': 'android, platform, anything',
     'nav.stack': 'Stack', 'nav.monorepo': 'Monorepo', 'nav.work': 'Projects', 'nav.repos': 'Repositories', 'nav.life': 'Off the clock', 'nav.contact': 'Contact',
     handle: 'Proflyder',
     name: 'Stanislav',
     role: 'Platform engineer',
-    bio: '6 years in Android development, the last 2 years in infrastructure and DevOps. I take on interesting problems regardless of platform or language.',
+    bio: 'About 8 years in software, almost 6 of them in commercial Android. For the last couple of years I have been working on infrastructure, platform and DevOps. I take on interesting problems regardless of platform or language.',
     'stack.h': 'Stack',
     'stack.lead': 'What I use at work and at home. Started with Android, now mostly living in infrastructure.',
     'mono.lead': 'My home lab as code. Proxmox, K3s and Flux GitOps, CI on Bazel and GitHub Actions, about 15 Rust services of my own, a Kotlin Android client and a voice assistant on a Yandex Station with a custom wake word.',
@@ -75,6 +78,7 @@ window.I18N = {
     'rack.station': 'Yandex Station Midi',
     'rack.stationd': 'Pulsar in Rust (armhf), wake word “Ricardo”, BLE gateway',
     'part.pulsar': 'A voice assistant running on the speaker itself: custom wake word, wired into Home Assistant.',
+    'part.platformh': 'Platform',
     'part.androidh': 'Android client',
     'part.android': 'An app for controlling the house and receiving pushes.',
     'part.platform': 'CI, builds, deploys and quality checks for the whole repository.',
@@ -110,7 +114,7 @@ window.I18N = {
       backend: 'Backend', sec: 'Secrets and security', net: 'Network', obs: 'Observability', os: 'OS', home: 'Smart home and voice'
     },
     netTags: ['WireGuard', 'ocserv', 'Firewalls', 'Network segmentation', 'Security'],
-    desc: 'Proflyder (Stanislav): platform engineer, 6 years in Android, 2 years in infrastructure and DevOps.'
+    desc: 'Proflyder (Stanislav): platform engineer, about 8 years in software, almost 6 in Android, the last couple of years in infrastructure and DevOps.'
   }
 };
 

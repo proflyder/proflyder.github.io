@@ -20,9 +20,9 @@
   </script>
 </head>
 <body>
-  <nav class="tools" aria-label="CV">
+  <nav class="tools" aria-label="Резюме" id="tools">
     <a class="back" href="../" data-ru="← proflyder.dev" data-en="← proflyder.dev">← proflyder.dev</a>
-    <div class="lang" role="group" aria-label="Language">
+    <div class="lang" role="group" aria-label="Язык" id="langgroup">
       <button type="button" data-lang="ru">RU</button>
       <button type="button" data-lang="en">EN</button>
     </div>
@@ -78,7 +78,7 @@
       </div>
 
       <div class="job">
-        <div class="job-head"><h3>WebAnt</h3><span class="when">Январь 2020 — Июль 2022</span></div>
+        <div class="job-head"><h3>WebAnt</h3><span class="when">Январь 2020 — Июнь 2022</span></div>
         <p class="role">Intern → Junior → Middle → Tech Lead Android → Team Lead Mobile</p>
         <p class="ctx">Аутсорс, ~50 человек. В подчинении до 12 мобильных разработчиков.</p>
         <ul>
@@ -172,7 +172,7 @@
       </div>
 
       <div class="job">
-        <div class="job-head"><h3>WebAnt</h3><span class="when">Jan 2020 — Jul 2022</span></div>
+        <div class="job-head"><h3>WebAnt</h3><span class="when">Jan 2020 — Jun 2022</span></div>
         <p class="role">Intern → Junior → Middle → Tech Lead Android → Team Lead Mobile</p>
         <p class="ctx">Outsourcing, ~50 people. Led up to 12 mobile engineers.</p>
         <ul>
@@ -225,6 +225,9 @@
         try { localStorage.setItem('lang', lang); } catch (e) {}
         document.title = lang === 'en' ? 'Stanislav — CV' : 'Станислав — резюме';
         pdf.href = 'Proflyder-CV-' + lang + '.pdf';
+        pdf.setAttribute('aria-label', lang === 'en' ? 'Download PDF' : 'Скачать PDF');
+        document.getElementById('tools').setAttribute('aria-label', lang === 'en' ? 'CV' : 'Резюме');
+        document.getElementById('langgroup').setAttribute('aria-label', lang === 'en' ? 'Language' : 'Язык');
         document.querySelectorAll('[data-lang]').forEach(function (b) {
           b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
         });

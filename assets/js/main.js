@@ -40,6 +40,10 @@
       var v = t(n.getAttribute('data-i18n'));
       if (v != null) n.textContent = v;
     });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (n) {
+      var v = t(n.getAttribute('data-i18n-aria'));
+      if (v != null) n.setAttribute('aria-label', v);
+    });
     document.querySelectorAll('[data-i18n-split]').forEach(function (n) {
       splitSign(n, t(n.getAttribute('data-i18n-split')));
       if (!first) n.classList.add('lit');

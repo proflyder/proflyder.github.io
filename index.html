@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Proflyder — Станислав, платформенный инженер</title>
-  <meta name="description" content="Proflyder (Станислав): платформенный инженер, 6 лет в Android, 2 года в инфраструктуре и DevOps.">
+  <meta name="description" content="Proflyder (Станислав): платформенный инженер, около 8 лет в разработке, почти 6 в Android, последние пару лет — инфраструктура и DevOps.">
   <meta name="theme-color" content="#0c0824">
   <meta property="og:title" content="Proflyder — Stanislav, platform engineer">
   <meta property="og:description" content="Platform engineer. Android, infrastructure, DevOps.">
@@ -30,7 +30,7 @@
     <a class="mono-sign" href="#top" aria-label="Proflyder">
       <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 31V9h8.5a6.5 6.5 0 0 1 0 13H13"/></svg>
     </a>
-    <nav class="nav" aria-label="Sections">
+    <nav class="nav" aria-label="Разделы" data-i18n-aria="aria.nav">
       <a href="#stack" data-i18n="nav.stack">Стек</a>
       <a href="#monorepo" data-i18n="nav.monorepo">Монорепо</a>
       <a href="#work" data-i18n="nav.work">Проекты</a>
@@ -39,7 +39,7 @@
       <a href="#contact" data-i18n="nav.contact">Связаться</a>
       <a href="cv/" data-i18n="cv.link">Резюме</a>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
+    <div class="lang" role="group" aria-label="Язык" data-i18n-aria="aria.lang">
       <button type="button" data-lang="ru">RU</button>
       <button type="button" data-lang="en">EN</button>
     </div>
@@ -52,8 +52,8 @@
         <h1 class="sign" data-i18n-split="handle">Proflyder</h1>
         <div class="plate">
         <p class="role"><span class="who" data-i18n="name">Станислав</span><span class="sep" aria-hidden="true">/</span><span data-i18n="role">Платформенный инженер</span></p>
-        <p class="bio" data-i18n="bio">6 лет в Android-разработке, последние 2 года занимаюсь инфраструктурой и DevOps. Берусь за интересные задачи независимо от платформы и языка.</p>
-        <p class="route" aria-label="android, platform, anything">
+        <p class="bio" data-i18n="bio">Около 8 лет в разработке, из них почти 6 — коммерческий Android. Последние пару лет занимаюсь инфраструктурой, платформой и DevOps. Берусь за интересные задачи независимо от платформы и языка.</p>
+        <p class="route" aria-label="android, платформа, что угодно" data-i18n-aria="aria.route">
           <span>android</span><i aria-hidden="true"></i><span>platform</span><i aria-hidden="true"></i><span>anything</span>
         </p>
         <ul class="links">
@@ -83,7 +83,7 @@
       </div>
       <p class="lead wide" data-i18n="mono.lead">Мой домашний стенд как код. Proxmox, K3s и Flux GitOps, CI на Bazel и GitHub Actions, около 15 своих сервисов на Rust, Android-клиент на Kotlin и голосовой ассистент на Яндекс Станции со своим wake word.</p>
 
-      <ol class="pipeline" aria-label="Delivery pipeline">
+      <ol class="pipeline" aria-label="Конвейер доставки" data-i18n-aria="aria.pipeline">
         <li><b>Pull request</b><span data-i18n="pipe.pr">squash, только через PR</span></li>
         <li><b>ci-ok</b><span>Bazel · GitHub Actions</span></li>
         <li><b>deploy-home</b><span data-i18n="pipe.pin">пинует digest'ы образов</span></li>
@@ -108,7 +108,7 @@
       <ul class="parts">
         <li><h3>Pulsar</h3><p data-i18n="part.pulsar">Голосовой ассистент прямо на станции: свой wake word, связка с Home Assistant.</p><small>Rust · armhf · BLE</small></li>
         <li><h3 data-i18n="part.androidh">Android-клиент</h3><p data-i18n="part.android">Приложение для управления домом и пушей.</p><small>Kotlin · Compose · Room</small></li>
-        <li><h3>Platform</h3><p data-i18n="part.platform">CI, сборка, деплой и проверки качества для всего репозитория.</p><small>Bazel · GitHub Actions · mise · Gitleaks</small></li>
+        <li><h3 data-i18n="part.platformh">Платформа</h3><p data-i18n="part.platform">CI, сборка, деплой и проверки качества для всего репозитория.</p><small>Bazel · GitHub Actions · mise · Gitleaks</small></li>
         <li><h3 data-i18n="part.servicesh">Сервисы</h3><p data-i18n="part.services">scheduler, mcp-gateway, secrets-gateway, voice-proxy, intercom, currency-bot и другие.</p><small>Rust · Tokio · Axum · gRPC</small></li>
         <li><h3 data-i18n="part.neth">Сеть</h3><p data-i18n="part.net">Свой VPN, сегментация и доступ снаружи через Cloudflare.</p><small>WireGuard · ocserv · Cloudflare</small></li>
       </ul>
