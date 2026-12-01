@@ -133,6 +133,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   transition: border-color 0.25s, box-shadow 0.25s var(--ease), color 0.25s;
 }
 .links a:hover { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 18px rgba(45, 226, 230, 0.35), inset 0 0 12px rgba(45, 226, 230, 0.15); }
+.links a.cv-link { border-color: rgba(255, 62, 165, 0.6); }
+.links a.cv-link:hover { border-color: var(--magenta); color: var(--magenta); box-shadow: 0 0 18px rgba(255, 62, 165, 0.35), inset 0 0 12px rgba(255, 62, 165, 0.15); }
 .links svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- sections ---------- */
@@ -235,6 +237,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .state.loading { animation: blink 1.4s ease-in-out infinite; }
 @keyframes blink { 50% { opacity: 0.45; } }
 .sub { font: 700 1.2rem var(--display); margin: 2.6rem 0 1rem; }
+
+/* commercial projects */
+.apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 0 2.5rem; border-top: 1px solid var(--wall); }
+.app { padding: 1.2rem 0; border-bottom: 1px solid var(--wall); display: flex; flex-direction: column; gap: 0.4rem; }
+.app-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; }
+.app h3 { margin: 0; font: 700 1.1rem var(--display); }
+.app-where { font: 400 0.8rem var(--data); color: var(--ink-3); }
+.app p { color: var(--ink-2); }
+.app-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 0.3rem; }
+.app-links a { font: 500 0.8rem var(--data); text-decoration: none; color: var(--acid); border: 1px solid rgba(182, 255, 59, 0.45); border-radius: 999px; padding: 0.25rem 0.75rem; transition: background 0.2s, color 0.2s, box-shadow 0.3s var(--ease); }
+.app-links a:hover { background: var(--acid); color: var(--ground); box-shadow: 0 0 16px rgba(182, 255, 59, 0.5); }
+.closed { display: grid; gap: 0.7rem; max-width: 52rem; }
+.closed li { color: var(--ink-2); }
+.closed b { color: var(--ink); font-weight: 600; }
 
 /* hobbies: amber street lamps */
 .hobbies { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2.4rem 3rem; }

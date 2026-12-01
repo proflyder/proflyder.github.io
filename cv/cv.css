@@ -1,0 +1,76 @@
+/* Screen: dark, in the site's palette. Print/PDF: plain, light, single column for ATS parsers. */
+:root {
+  --ground: #0c0824; --wall: #1c1342; --ink: #ece6ff; --ink-2: #b3a9dc; --ink-3: #8a80b8;
+  --magenta: #ff3ea5; --cyan: #2de2e6; --amber: #ffb347;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1rem/1.55 'Onest', system-ui, sans-serif; }
+::selection { background: var(--magenta); color: var(--ground); }
+a { color: var(--cyan); text-underline-offset: 0.2em; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+
+html[lang="ru"] [data-block="en"], html[lang="en"] [data-block="ru"] { display: none; }
+
+.tools {
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 1rem;
+  max-width: 52rem; margin: 0 auto; padding: 0.9rem 1.5rem;
+  background: rgba(12, 8, 36, 0.94); border-bottom: 1px solid var(--wall);
+}
+.back { color: var(--ink-2); text-decoration: none; font-size: 0.9rem; margin-right: auto; }
+.back:hover { color: var(--ink); }
+.lang { display: flex; border: 1px solid #3a2f63; border-radius: 999px; padding: 2px; }
+.lang button { font: 600 0.75rem 'JetBrains Mono', monospace; background: none; border: 0; color: var(--ink-3); padding: 0.3rem 0.65rem; border-radius: 999px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--magenta); color: var(--ground); }
+.pdf { font: 600 0.8rem 'JetBrains Mono', monospace; color: var(--ground); background: var(--cyan); text-decoration: none; padding: 0.4rem 0.9rem; border-radius: 999px; }
+.pdf:hover { box-shadow: 0 0 16px rgba(45, 226, 230, 0.5); }
+
+.cv { max-width: 52rem; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+.cv header { margin-bottom: 2rem; }
+.cv h1 { margin: 0; font: 700 clamp(1.8rem, 5vw, 2.6rem)/1.1 'Unbounded', sans-serif; letter-spacing: -0.02em;
+  color: #ffe3f3; text-shadow: 0 0 2px #fff, 0 0 14px var(--magenta), 0 0 30px rgba(255, 62, 165, 0.5); }
+.cv .title { margin: 0.6rem 0 0; font-weight: 500; font-size: 1.15rem; color: var(--cyan); }
+.cv .contacts { margin: 0.6rem 0 0; color: var(--ink-2); font-size: 0.92rem; }
+.cv section { margin-top: 2rem; }
+.cv h2 { margin: 0 0 0.8rem; font: 700 0.95rem 'Unbounded', sans-serif; letter-spacing: 0.02em; color: var(--amber);
+  padding-bottom: 0.4rem; border-bottom: 1px solid var(--wall); }
+.cv p { margin: 0.35rem 0; }
+.job { margin-bottom: 1.4rem; }
+.job-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.2rem 1rem; }
+.job h3 { margin: 0; font-size: 1.08rem; font-weight: 700; }
+.job h3 a { color: inherit; }
+.when { color: var(--ink-3); font-size: 0.88rem; }
+.role { font-weight: 500; color: var(--ink); }
+.ctx { color: var(--ink-2); font-size: 0.93rem; }
+.cv ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+.cv li { margin: 0.25rem 0; color: var(--ink); }
+.cv li::marker { color: var(--magenta); }
+.skills { display: grid; grid-template-columns: minmax(9rem, 13rem) 1fr; gap: 0.35rem 1.2rem; margin: 0; }
+.skills dt { color: var(--ink-2); font-weight: 500; }
+.skills dd { margin: 0; }
+@media (max-width: 600px) { .skills { grid-template-columns: 1fr; } .skills dd { margin-bottom: 0.5rem; } }
+
+@media print {
+  @page { size: A4; margin: 11mm 13mm; }
+  :root { color-scheme: light; }
+  body { background: #fff; color: #111; font-size: 9.4pt; line-height: 1.38; }
+  .tools { display: none; }
+  .cv { max-width: none; padding: 0; }
+  .cv h1 { color: #111; text-shadow: none; font-size: 20pt; }
+  .cv .title { color: #222; font-size: 11.5pt; }
+  .cv .contacts, .ctx, .when, .skills dt { color: #444; font-size: 1em; }
+  .cv .contacts { font-size: 0.95em; }
+  a { color: #111; text-decoration: none; }
+  .cv h2 { color: #111; border-bottom-color: #bbb; font-size: 10.5pt; }
+  .cv section { margin-top: 0.75rem; }
+  .job { margin-bottom: 0.6rem; }
+  .cv li { color: #111; margin: 0.1rem 0; }
+  .role { color: #111; font-weight: 700; }
+  .cv p { margin: 0.2rem 0; }
+  .cv header { margin-bottom: 0.6rem; }
+  .cv h2 { margin-bottom: 0.45rem; }
+  .skills { gap: 0.15rem 1rem; grid-template-columns: 11rem 1fr; }
+  .cv li::marker { color: #555; }
+}
+.cv h1 .nick { color: var(--ink-2); text-shadow: none; font-size: 0.6em; }
+@media print { .cv h1 .nick { color: #555; } }

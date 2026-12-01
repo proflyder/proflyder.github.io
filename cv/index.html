@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Станислав — резюме</title>
+  <meta name="description" content="Резюме: платформенный инженер, DevOps, системный дизайн.">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@700&family=JetBrains+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="cv.css">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang'), saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var lang = q || saved || ((navigator.language || 'ru').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en');
+      document.documentElement.lang = lang === 'en' ? 'en' : 'ru';
+    })();
+  </script>
+</head>
+<body>
+  <nav class="tools" aria-label="CV">
+    <a class="back" href="../" data-ru="← proflyder.dev" data-en="← proflyder.dev">← proflyder.dev</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+    <a class="pdf" id="pdf" href="Proflyder-CV-ru.pdf" download>PDF</a>
+  </nav>
+
+  <!-- ============ RU ============ -->
+  <article class="cv" lang="ru" data-block="ru">
+    <header>
+      <h1>Станислав <span class="nick">· Proflyder</span></h1>
+      <p class="title">Platform Engineer · DevOps · System Design</p>
+      <p class="contacts">
+        <a href="https://proflyder.dev">proflyder.dev</a> ·
+        <a href="https://github.com/proflyder">github.com/proflyder</a>
+      </p>
+    </header>
+
+    <section>
+      <h2>О себе</h2>
+      <p>Платформенный инженер: проектирую и строю системы доставки, CI/CD и инфраструктуру, на которых работают продуктовые команды. За плечами почти шесть лет в Android-разработке, путь от стажёра до тимлида мобильного направления и команды до 12 человек, поэтому платформу строю с позиции разработчика, который ей пользуется. Сильные стороны: системный дизайн, надёжность и автоматизация, решения на основе измерений. Дома веду собственную платформу на Proxmox и Kubernetes с GitOps.</p>
+    </section>
+
+    <section>
+      <h2>Опыт работы</h2>
+
+
+      <div class="job">
+        <div class="job-head"><h3>DAR (Dar-Tech)</h3><span class="when">Август 2023 — Сентябрь 2025</span></div>
+        <p class="role">Senior Android Developer → Tech Lead Android</p>
+        <p class="ctx">Продуктовая компания, ~180 человек. В подчинении 7 Android-разработчиков. <a href="https://play.google.com/store/apps/details?id=io.dar.qit">Darlean</a> — ERP-система для бизнеса.</p>
+        <ul>
+          <li>Построил автоматизацию процессов: скрипты и микросервис с админкой, связавшие Jira, GitLab, Slack, Telegram и Firebase. Экономия команде до 3–4 часов рутины в день, релизы стали быстрее и прозрачнее.</li>
+          <li>Внедрил CI/CD и развернул интеграционный сервис; ввёл AI-ревью кода (Gemini) до передачи ревьюеру.</li>
+          <li>Изолировал доменные модули продукта: меньше жёстких связей и привязки к версиям, модули переиспользуются в других продуктах экосистемы.</li>
+          <li>Создал дизайн-систему с компонентами, токенами и версионированием; вынес её в библиотеку для всей экосистемы.</li>
+          <li>Разработал с нуля и вывел в прод модули календаря, диска, центра уведомлений и ленты новостей; библиотеки авторизации и текстового редактора переиспользованы в других проектах.</li>
+          <li>Спроектировал глобальную навигацию, диплинки и обработку пушей; систему доступности модулей по тарифу, feature-флагам и техработам.</li>
+          <li>Мигрировал LiveData → Flow и Jetpack Navigation → собственную надстройку над FragmentManager; внедрил dev-меню для разработчиков и QA; локализовал продукт для рынка США.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head"><h3>Tredo</h3><span class="when">Июнь 2022 — Август 2023</span></div>
+        <p class="role">Strong Middle → Senior → Tech Lead Android</p>
+        <p class="ctx">Аутсорс, ~35 человек. В подчинении 4 Android-разработчика. Банковское приложение <a href="https://play.google.com/store/apps/details?id=bcc.sapphire">BCC Business</a>, первая версия (монолит с тяжёлым легаси).</p>
+        <ul>
+          <li>Разбил монолит на Gradle feature-модули по принципу api/impl: время сборки сократилось примерно на 35%.</li>
+          <li>Переписал модули авторизации, переводов и кредитования: количество багов снизилось на 87%.</li>
+          <li>Внедрил дизайн-систему: разработка ускорилась примерно на 40%, внешний вид и поведение стали единообразными.</li>
+          <li>Спроектировал и задокументировал новую навигацию под специфику проекта, включая диплинки.</li>
+          <li>Параллельно поддерживал GamiSoft (корпоративное обучение) и Intebix (криптобиржа).</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head"><h3>WebAnt</h3><span class="when">Январь 2020 — Июль 2022</span></div>
+        <p class="role">Intern → Junior → Middle → Tech Lead Android → Team Lead Mobile</p>
+        <p class="ctx">Аутсорс, ~50 человек. В подчинении до 12 мобильных разработчиков.</p>
+        <ul>
+          <li><a href="https://play.google.com/store/apps/details?id=ru.avtoto.app">АвтоТО</a> (маркетплейс автозапчастей): поднял crash-free с 23% до 98%, сократил кодовую базу в 4 раза, перевёл проект с MVP (Moxy) на MVVM и с RxJava на Coroutines/Flow.</li>
+          <li>Создал base-app (DI, OAuth2, профиль, навигация, пагинация): запуск новых проектов ускорился на 40%, на его основе запущено 3 продукта.</li>
+          <li>Как тимлид отвечал за найм, матрицу компетенций, наставничество и планы роста.</li>
+          <li>Проекты: <a href="https://www.rustore.ru/catalog/app/ru.serebryakovas.lukoilmobileapp">АЗС ЛУКОЙЛ</a>, <a href="https://play.google.com/store/apps/details?id=com.gligent.flashpay.petrol">Flash Pay</a>, <a href="https://play.google.com/store/apps/details?id=org.web.quizplease">Квиз, плиз!</a>, <a href="https://play.google.com/store/apps/details?id=ru.tizer.auto">ТИЗЕР.СТО</a>, Yves Rocher, Synchron (стриминг с многоканальным аудио), Dealer mobility (white-label), форк мессенджера Element и другие.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Проекты</h2>
+      <div class="job">
+        <div class="job-head"><h3><a href="https://github.com/proflyder/monorepo">Домашняя платформа (монорепо)</a></h3><span class="when">открытый код</span></div>
+        <ul>
+          <li>Инфраструктура как код: Proxmox, K3s, Flux GitOps; CI на Bazel и GitHub Actions с пиннингом digest'ов образов, без входящего доступа CI в кластер.</li>
+          <li>~15 собственных сервисов на Rust (Tokio, Axum, gRPC), Android-клиент на Kotlin, голосовой ассистент на Яндекс Станции.</li>
+          <li>Секреты в OpenBao, наблюдаемость на Prometheus, Grafana и Loki, собственный VPN на WireGuard и ocserv.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Навыки</h2>
+      <dl class="skills">
+        <dt>Платформа и DevOps</dt><dd>Kubernetes, K3s, Flux, Argo CD, Docker, Terraform, AWS, Google Cloud, Proxmox, Linux</dd>
+        <dt>CI/CD и сборка</dt><dd>GitHub Actions, GitLab CI, Bazel, Gradle, mise</dd>
+        <dt>Языки</dt><dd>Kotlin, Java, Rust, Go, Python, Bash, Swift (базово)</dd>
+        <dt>Android</dt><dd>Jetpack Compose, Coroutines/Flow, Room, WorkManager, Dagger/Hilt, многомодульность (api/impl), дизайн-системы, KMM</dd>
+        <dt>Системный дизайн</dt><dd>ADR, оркестрация релизов, идемпотентность, событийная архитектура, модульная архитектура, Clean Architecture, MVVM, MVI</dd>
+        <dt>Наблюдаемость и безопасность</dt><dd>Prometheus, Grafana, Loki, Vault/OpenBao, WireGuard, сегментация сети</dd>
+        <dt>Лидерство</dt><dd>Найм, наставничество, матрицы компетенций, руководство командами до 12 человек</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Образование</h2>
+      <p><b>Q University</b>, Алматы — бакалавр информационно-коммуникационных технологий, программа «Информационно-программные системы», 2024 — 2026</p>
+      <p><b>Ростовский-на-Дону колледж связи и информатики</b> — информационные технологии, 2018 — 2022</p>
+    </section>
+
+  </article>
+
+  <!-- ============ EN ============ -->
+  <article class="cv" lang="en" data-block="en">
+    <header>
+      <h1>Stanislav <span class="nick">· Proflyder</span></h1>
+      <p class="title">Platform Engineer · DevOps · System Design</p>
+      <p class="contacts">
+        <a href="https://proflyder.dev">proflyder.dev</a> ·
+        <a href="https://github.com/proflyder">github.com/proflyder</a>
+      </p>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>Platform engineer: I design and build the delivery systems, CI/CD and infrastructure that product teams run on. Behind that are almost six years of Android development, from intern to mobile team lead with teams of up to 12, so I build platforms from the point of view of the engineers who use them. Strengths: system design, reliability and automation, decisions based on measurements. At home I run my own Proxmox and Kubernetes platform managed with GitOps.</p>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+
+
+      <div class="job">
+        <div class="job-head"><h3>DAR (Dar-Tech)</h3><span class="when">Aug 2023 — Sep 2025</span></div>
+        <p class="role">Senior Android Developer → Tech Lead Android</p>
+        <p class="ctx">Product company, ~180 people. Led 7 Android engineers. <a href="https://play.google.com/store/apps/details?id=io.dar.qit">Darlean</a>, an ERP system for businesses.</p>
+        <ul>
+          <li>Automated team workflows with scripts and a microservice with an admin panel connecting Jira, GitLab, Slack, Telegram and Firebase. Saved the team up to 3–4 hours of routine work a day and made releases faster and more transparent.</li>
+          <li>Introduced CI/CD and deployed an integration service; added AI code review (Gemini) before human review.</li>
+          <li>Isolated the product's domain modules: fewer hard dependencies and version coupling, modules reused across other products in the ecosystem.</li>
+          <li>Built a design system with components, tokens and versioning, shipped as a library for the whole ecosystem.</li>
+          <li>Built from scratch and shipped calendar, drive, notification center and news feed modules; authorization and text editor libraries were reused in other projects.</li>
+          <li>Designed global navigation, deep links and push handling, plus module availability by subscription plan, feature flags and maintenance windows.</li>
+          <li>Migrated LiveData to Flow and Jetpack Navigation to a custom layer over FragmentManager; added a dev menu for engineers and QA; localized the product for the US market.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head"><h3>Tredo</h3><span class="when">Jun 2022 — Aug 2023</span></div>
+        <p class="role">Strong Middle → Senior → Tech Lead Android</p>
+        <p class="ctx">Outsourcing, ~35 people. Led 4 Android engineers. <a href="https://play.google.com/store/apps/details?id=bcc.sapphire">BCC Business</a> banking app, first version (legacy monolith).</p>
+        <ul>
+          <li>Split the monolith into Gradle feature modules (api/impl): build time down by about 35%.</li>
+          <li>Rewrote the authorization, transfers and lending modules: 87% fewer bugs.</li>
+          <li>Introduced a design system: development about 40% faster, consistent look and behavior.</li>
+          <li>Designed and documented a new navigation layer for the project, including deep links.</li>
+          <li>Also maintained GamiSoft (corporate learning) and Intebix (crypto exchange).</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head"><h3>WebAnt</h3><span class="when">Jan 2020 — Jul 2022</span></div>
+        <p class="role">Intern → Junior → Middle → Tech Lead Android → Team Lead Mobile</p>
+        <p class="ctx">Outsourcing, ~50 people. Led up to 12 mobile engineers.</p>
+        <ul>
+          <li><a href="https://play.google.com/store/apps/details?id=ru.avtoto.app">AvtoTO</a> (auto parts marketplace): raised crash-free sessions from 23% to 98%, cut the codebase 4x, moved from MVP (Moxy) to MVVM and from RxJava to Coroutines/Flow.</li>
+          <li>Built a base app (DI, OAuth2, profile, navigation, pagination): new projects launched 40% faster, 3 products built on it.</li>
+          <li>As team lead, owned hiring, the competency matrix, mentoring and growth plans.</li>
+          <li>Projects: <a href="https://www.rustore.ru/catalog/app/ru.serebryakovas.lukoilmobileapp">LUKOIL fuel stations</a>, <a href="https://play.google.com/store/apps/details?id=com.gligent.flashpay.petrol">Flash Pay</a>, <a href="https://play.google.com/store/apps/details?id=org.web.quizplease">Quiz Please</a>, <a href="https://play.google.com/store/apps/details?id=ru.tizer.auto">TIZER.STO</a>, Yves Rocher, Synchron (multichannel audio streaming), Dealer mobility (white label), an Element messenger fork and more.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="job">
+        <div class="job-head"><h3><a href="https://github.com/proflyder/monorepo">Home platform (monorepo)</a></h3><span class="when">open source</span></div>
+        <ul>
+          <li>Infrastructure as code: Proxmox, K3s, Flux GitOps; CI on Bazel and GitHub Actions with pinned image digests and no inbound CI access to the cluster.</li>
+          <li>About 15 Rust services of my own (Tokio, Axum, gRPC), a Kotlin Android client and a voice assistant on a Yandex Station.</li>
+          <li>Secrets in OpenBao, observability with Prometheus, Grafana and Loki, my own VPN on WireGuard and ocserv.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Platform and DevOps</dt><dd>Kubernetes, K3s, Flux, Argo CD, Docker, Terraform, AWS, Google Cloud, Proxmox, Linux</dd>
+        <dt>CI/CD and builds</dt><dd>GitHub Actions, GitLab CI, Bazel, Gradle, mise</dd>
+        <dt>Languages</dt><dd>Kotlin, Java, Rust, Go, Python, Bash, Swift (basic)</dd>
+        <dt>Android</dt><dd>Jetpack Compose, Coroutines/Flow, Room, WorkManager, Dagger/Hilt, multi-module (api/impl), design systems, KMM</dd>
+        <dt>System design</dt><dd>ADRs, release orchestration, idempotency, event-driven design, modular architecture, Clean Architecture, MVVM, MVI</dd>
+        <dt>Observability and security</dt><dd>Prometheus, Grafana, Loki, Vault/OpenBao, WireGuard, network segmentation</dd>
+        <dt>Leadership</dt><dd>Hiring, mentoring, competency matrices, leading teams of up to 12</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <p><b>Q University</b>, Almaty — Bachelor of Information and Communication Technologies, Information and Software Systems programme, 2024 — 2026</p>
+      <p><b>Rostov-on-Don College of Communications and Informatics</b> — Information Technology, 2018 — 2022</p>
+    </section>
+
+  </article>
+
+  <script>
+    (function () {
+      var root = document.documentElement, pdf = document.getElementById('pdf');
+      function apply(lang) {
+        root.lang = lang;
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+        document.title = lang === 'en' ? 'Stanislav — CV' : 'Станислав — резюме';
+        pdf.href = 'Proflyder-CV-' + lang + '.pdf';
+        document.querySelectorAll('[data-lang]').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+        });
+      }
+      document.querySelectorAll('[data-lang]').forEach(function (b) {
+        b.addEventListener('click', function () { apply(b.getAttribute('data-lang')); });
+      });
+      apply(root.lang === 'en' ? 'en' : 'ru');
+    })();
+  </script>
+</body>
+</html>

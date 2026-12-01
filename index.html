@@ -33,9 +33,11 @@
     <nav class="nav" aria-label="Sections">
       <a href="#stack" data-i18n="nav.stack">Стек</a>
       <a href="#monorepo" data-i18n="nav.monorepo">Монорепо</a>
+      <a href="#work" data-i18n="nav.work">Проекты</a>
       <a href="#repos" data-i18n="nav.repos">Репозитории</a>
       <a href="#life" data-i18n="nav.life">Вне работы</a>
       <a href="#contact" data-i18n="nav.contact">Связаться</a>
+      <a href="cv/" data-i18n="cv.link">Резюме</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="ru">RU</button>
@@ -61,6 +63,8 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Telegram</a></li>
           <li><a href="https://www.linkedin.com/in/proflyder" rel="me noopener" target="_blank">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><path d="M2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a></li>
+                  <li><a class="cv-link" href="cv/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg><span data-i18n="cv.link">Резюме</span></a></li>
         </ul>
         </div>
       </div>
@@ -110,6 +114,14 @@
       </ul>
     </section>
 
+    <section class="block" id="work" aria-labelledby="work-h">
+      <h2 id="work-h" data-i18n="work.h">Коммерческие проекты</h2>
+      <p class="lead" data-i18n="work.lead">Приложения, которые я делал в продуктовых и аутсорс-командах. Живые можно открыть в сторе.</p>
+      <ul class="apps" id="apps"></ul>
+      <h3 class="sub" data-i18n="work.closedH">Закрытые и снятые с публикации</h3>
+      <ul class="closed" id="closed"></ul>
+    </section>
+
     <section class="block" id="repos" aria-labelledby="repos-h">
       <h2 id="repos-h" data-i18n="repos.h">Репозитории</h2>
       <p class="lead" data-i18n="repos.lead">Публичные репозитории с GitHub. Новые появляются здесь сами.</p>
@@ -143,6 +155,8 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>github.com/proflyder</a></li>
         <li><a href="https://www.linkedin.com/in/proflyder" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><path d="M2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a></li>
+              <li><a class="cv-link" href="cv/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg><span data-i18n="cv.link">Резюме</span></a></li>
       </ul>
     </section>
   </main>

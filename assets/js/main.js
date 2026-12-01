@@ -48,6 +48,7 @@
       b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
     });
     renderStack();
+    renderWork();
     renderRepos();
   }
 
@@ -70,6 +71,36 @@
       (row.tags || t('netTags')).forEach(function (name) { ul.appendChild(el('li', null, name)); });
       line.appendChild(ul);
       box.appendChild(line);
+    });
+  }
+
+  /* ---------- commercial projects ---------- */
+
+  function renderWork() {
+    var apps = document.getElementById('apps'), closed = document.getElementById('closed');
+    if (!apps) return;
+    apps.textContent = ''; closed.textContent = '';
+    window.APPS.forEach(function (a) {
+      var li = el('li', 'app');
+      var head = el('div', 'app-head');
+      head.appendChild(el('h3', null, lang === 'en' && a.nameEn ? a.nameEn : a.name));
+      head.appendChild(el('span', 'app-where', a.where));
+      li.appendChild(head);
+      li.appendChild(el('p', null, a[lang]));
+      var links = el('p', 'app-links');
+      a.links.forEach(function (l) {
+        var link = el('a', null, l[0]);
+        link.href = l[1]; link.target = '_blank'; link.rel = 'noopener';
+        links.appendChild(link);
+      });
+      li.appendChild(links);
+      apps.appendChild(li);
+    });
+    window.CLOSED.forEach(function (c) {
+      var li = el('li');
+      li.appendChild(el('b', null, lang === 'en' && c.nameEn ? c.nameEn : c.name));
+      li.appendChild(document.createTextNode(' — ' + c[lang]));
+      closed.appendChild(li);
     });
   }
 
