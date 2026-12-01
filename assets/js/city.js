@@ -576,6 +576,8 @@
   function initGL() {
     try {
       glc = document.createElement('canvas');
+      glc.addEventListener('webglcontextlost', function (e) { e.preventDefault(); gl = null; build(); });
+      glc.addEventListener('webglcontextrestored', function () { initGL(); build(); });
       gl = glc.getContext('webgl', { alpha: false, antialias: false, preserveDrawingBuffer: true });
       if (!gl) return;
       function sh(type, code) {
@@ -832,6 +834,10 @@
     var dt = Math.min(0.05, (ts - last) / 1000 || 0);
     last = ts;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (skyLost()) build();
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+    ctx.fillStyle = '#0c0824';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(sky, 0, 0);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     var time = ts / 1000;
@@ -904,9 +910,27 @@
     on = on && visible && !document.hidden && !reduced.matches;
     if (on === running) return;
     running = on;
-    if (on) { last = performance.now(); raf = requestAnimationFrame(frame); }
-    else cancelAnimationFrame(raf);
+    if (on) {
+      // Browsers may drop canvas memory while a tab is hidden or the canvas is offscreen;
+      // after a long pause repaint the baked city instead of trusting it.
+      if (pausedAt && performance.now() - pausedAt > 20000) build();
+      pausedAt = 0;
+      last = performance.now(); raf = requestAnimationFrame(frame);
+    } else {
+      pausedAt = performance.now();
+      cancelAnimationFrame(raf);
+    }
   }
+
+  function skyLost() {
+    if (!sky) return true;
+    var g = sky.getContext('2d');
+    return (g.isContextLost && g.isContextLost()) || (ctx.isContextLost && ctx.isContextLost());
+  }
+
+  var pausedAt = 0;
+  canvas.addEventListener('contextlost', function (e) { e.preventDefault(); setRunning(false); });
+  canvas.addEventListener('contextrestored', function () { build(); frame(performance.now()); setRunning(true); });
 
   initGL();
   build();
