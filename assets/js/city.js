@@ -928,9 +928,36 @@
     return (g.isContextLost && g.isContextLost()) || (ctx.isContextLost && ctx.isContextLost());
   }
 
-  var pausedAt = 0;
-  canvas.addEventListener('contextlost', function (e) { e.preventDefault(); setRunning(false); });
-  canvas.addEventListener('contextrestored', function () { build(); frame(performance.now()); setRunning(true); });
+  var pausedAt = 0, io = null;
+  function onLost(e) { e.preventDefault(); setRunning(false); setTimeout(function () { if (ctx.isContextLost && ctx.isContextLost()) freshCanvas(); }, 1000); }
+  function onRestored() { build(); frame(performance.now()); setRunning(true); }
+  function hook(c) { c.addEventListener('contextlost', onLost); c.addEventListener('contextrestored', onRestored); }
+  hook(canvas);
+
+  // After sleep the GPU can drop the canvas without any event and it paints white.
+  // Swap in a brand new canvas, which always gets a fresh context.
+  function freshCanvas() {
+    var c = document.createElement('canvas');
+    c.className = canvas.className; c.setAttribute('aria-hidden', 'true');
+    canvas.replaceWith(c);
+    if (io) { io.disconnect(); io.observe(c); }
+    canvas = c; ctx = c.getContext('2d'); hook(c);
+    build(); frame(performance.now());
+    running = false; setRunning(true);
+  }
+
+  // The top-left pixel is always dark sky; anything bright means the canvas is broken.
+  function looksBroken() {
+    try {
+      if (ctx.isContextLost && ctx.isContextLost()) return true;
+      var d = ctx.getImageData(0, 0, 1, 1).data;
+      return d[3] < 200 || d[0] + d[1] + d[2] > 240;
+    } catch (e) { return false; }
+  }
+  function check() { if (!document.hidden && looksBroken()) freshCanvas(); }
+  window.addEventListener('pageshow', check);
+  window.addEventListener('focus', check);
+  document.addEventListener('visibilitychange', function () { setTimeout(check, 300); });
 
   initGL();
   build();
@@ -938,7 +965,8 @@
   setRunning(true);
 
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; setRunning(true); }).observe(canvas);
+    io = new IntersectionObserver(function (e) { visible = e[0].isIntersecting; setRunning(true); });
+    io.observe(canvas);
   }
   document.addEventListener('visibilitychange', function () { setRunning(true); });
 
