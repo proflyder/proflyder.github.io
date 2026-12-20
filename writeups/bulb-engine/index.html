@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ru" data-title-ru="Движок обоев · Proflyder" data-title-en="Wallpaper engine · Proflyder" data-desc-ru="Нативный движок обоев на Rust: трейт Wallpaper, общий звуковой сигнал, обои Bulb и WGSL, выбор по экрану, экран блокировки, заставка и самообновление с проверкой Sigstore." data-desc-en="A native Rust wallpaper engine: a Wallpaper trait, a shared audio signal, Bulb and WGSL wallpapers, per-screen choice, lock screen, screensaver and self-update with Sigstore verification.">
+<html lang="ru" data-title-ru="Движок обоев · Proflyder" data-title-en="Wallpaper engine · Proflyder" data-desc-ru="Нативный движок обоев на Rust: ядро без Bulb, трейт Wallpaper, общий звуковой сигнал, пакеты обоев на WGSL с горячей перезагрузкой, выбор по экрану, самообновление с проверкой Sigstore." data-desc-en="A native Rust wallpaper engine: a core without Bulb, a Wallpaper trait, a shared audio signal, WGSL wallpaper packages with hot reload, per-screen choice, self-update with Sigstore verification.">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Движок обоев · Proflyder</title>
-  <meta name="description" content="Нативный движок обоев на Rust: трейт Wallpaper, общий звуковой сигнал, обои Bulb и WGSL, выбор по экрану, экран блокировки, заставка и самообновление с проверкой Sigstore.">
+  <meta name="description" content="Нативный движок обоев на Rust: ядро без Bulb, трейт Wallpaper, общий звуковой сигнал, пакеты обоев на WGSL с горячей перезагрузкой, выбор по экрану, самообновление с проверкой Sigstore.">
   <meta name="theme-color" content="#0c0824">
   <link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,58 +33,61 @@
     <header>
       <p class="kicker">solutions/bulb/engine · Rust · wgpu · WGSL</p>
       <h1>Движок обоев</h1>
-      <p class="lead">Нативный движок обоев на Rust. Ядро отвечает за рабочий стол, экран блокировки, заставку, звук, HUD и обновления, а картинку рисуют обои через трейт <code>Wallpaper</code>. Bulb — одни из обоев, вторые встроенные — свой фрагментный шейдер на WGSL.</p>
+      <p class="lead">Нативный движок обоев на Rust для Windows и macOS. Ядро отвечает за рабочий стол, экран блокировки, заставку, звук, HUD и обновления, а картинку рисуют обои. Bulb — одни из них. Ещё есть шейдер на WGSL и пакеты обоев, которые загружаются без пересборки.</p>
     </header>
     <dl class="facts">
-      <div><dt>2</dt><dd>встроенных обоев: bulb и shader</dd></div>
+      <div><dt>3</dt><dd>крейта: ядро, Bulb, приложение</dd></div>
       <div><dt>64</dt><dd>полосы в общем сигнале Signal</dd></div>
-      <div><dt>10 мс</dt><dd>фиксированный шаг симуляции</dd></div>
-      <div><dt>~17 тыс.</dt><dd>строк Rust в движке</dd></div>
+      <div><dt>до 8</dt><dd>проходов WGSL в пакете</dd></div>
+      <div><dt>~19 тыс.</dt><dd>строк Rust, из них ~17,8 тыс. в ядре</dd></div>
     </dl>
     <figure>
-      <img src="../img/engine-snapshot.jpg" alt="Обои bulb, режим snapshot, 1920×1080, без звука. Реальный рендер, уменьшен до 1600 px." loading="lazy">
-      <figcaption>Обои bulb, режим snapshot, 1920×1080, без звука. Реальный рендер, уменьшен до 1600 px.</figcaption>
+      <img src="../img/engine-snapshot.jpg" alt="Обои bulb, режим snapshot, 1920×1080, без звука. Рендер на Mac, уменьшен до 1600 px." loading="lazy">
+      <figcaption>Обои bulb, режим snapshot, 1920×1080, без звука. Рендер на Mac, уменьшен до 1600 px.</figcaption>
     </figure>
     <section>
-      <h2>Ядро и обои</h2>
-      <p>До #572 движок и Bulb были одним целым. Теперь ядро не знает, что рисуют обои. Оно держит окно на рабочем столе (WorkerW на Windows, уровень рабочего стола на macOS, по окну на монитор, смешанный DPI, пересборка после сна и перезапуска Explorer), цикл рендера на wgpu, звук, now playing, погоду, часы, HUD, конфиг, установку и самообновление.</p>
-      <p>Обои живут в процессе и пишутся на Rust, скриптов нет. На каждый экран, view заставки или кадр снимка ядро вызывает <code>attach</code> и получает слот с GPU-ресурсами. <code>step</code> идёт фиксированным шагом 10 мс, <code>render</code> — каждый кадр в общий render pass, после него ядро рисует панели HUD, часов и трека. Тот же путь даёт кадры экрана блокировки и заставки.</p>
-      <div class="diagram" role="img" aria-label="Схема: звук, Signal и данные HUD идут в ядро, ядро зовёт трейт Wallpaper с обоями bulb и shader, render pass выводит на Windows, macOS, заставку и snapshot; отдельно самообновление">
-        <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs><rect class="box c" x="10" y="20" width="200" height="52" rx="10"/><text x="22" y="42">audio</text><text class="sub" x="22" y="60">WASAPI · SCK · station</text><rect class="box c" x="10" y="100" width="200" height="52" rx="10"/><text x="22" y="122">Signal</text><text class="sub" x="22" y="140">64 bands, level, beat</text><rect class="box c" x="10" y="180" width="200" height="52" rx="10"/><text x="22" y="202">HUD, media, time</text><text class="sub" x="22" y="220">weather, track, clock</text><rect class="box m" x="275" y="20" width="210" height="52" rx="10"/><text x="287" y="42">trait Wallpaper</text><text class="sub" x="287" y="60">step 10 ms · render</text><rect class="box m" x="275" y="100" width="100" height="52" rx="10"/><text x="287" y="122">bulb</text><text class="sub" x="287" y="140">Scene</text><rect class="box m" x="385" y="100" width="100" height="52" rx="10"/><text x="397" y="122">shader</text><text class="sub" x="397" y="140">WGSL</text><rect class="box m" x="275" y="180" width="210" height="52" rx="10"/><text x="287" y="202">render pass</text><text class="sub" x="287" y="220">wallpaper, then HUD</text><rect class="box a" x="550" y="10" width="200" height="46" rx="10"/><text x="562" y="32">Windows</text><text class="sub" x="562" y="50">WorkerW, lock screen</text><rect class="box a" x="550" y="66" width="200" height="46" rx="10"/><text x="562" y="88">macOS</text><text class="sub" x="562" y="106">desktop, lock screen</text><rect class="box a" x="550" y="122" width="200" height="46" rx="10"/><text x="562" y="144">Bulb.saver</text><text class="sub" x="562" y="162">ScreenSaverView</text><rect class="box a" x="550" y="178" width="200" height="46" rx="10"/><text x="562" y="200">snapshot</text><text class="sub" x="562" y="218">PNG, no window</text><rect class="box g" x="275" y="262" width="210" height="52" rx="10"/><text x="287" y="284">self-update</text><text class="sub" x="287" y="302">GHCR + Sigstore</text><rect class="box g" x="550" y="262" width="200" height="52" rx="10"/><text x="562" y="284">probation</text><text class="sub" x="562" y="302">10 min, rollback</text><path class="wire" d="M210 46 L273 46"/><path class="wire" d="M210 126 L273 60"/><path class="wire" d="M380 72 L330 98"/><path class="wire" d="M380 72 L430 98"/><path class="wire" d="M380 152 L380 178"/><path class="wire" d="M210 206 L273 206"/><path class="wire" d="M485 206 L548 33"/><path class="wire" d="M485 206 L548 89"/><path class="wire" d="M485 206 L548 145"/><path class="wire" d="M485 206 L548 201"/><path class="wire" d="M485 288 L548 288"/></svg>
+      <h2>Три крейта</h2>
+      <p>Ядро <code>wallpaper-engine</code> (<code>core/</code>) не зависит от крейта <code>bulb</code>. Bulb вынесен в <code>bulb-wallpaper</code>, а приложение <code>bulb-engine</code> собирает реестр обоев из ядра и Bulb. Ядро собирается и тестируется без Bulb.</p>
+      <p>Аудиопризнаки скопированы в ядро. Побитное совпадение с <code>bulb</code> проверяет тест: крейт <code>bulb</code> собирается ещё под wasm и Android, и тянуть его в ядро ради 120 строк DSP хуже, чем держать копию под тестом.</p>
+      <p>Ядро держит окно на рабочем столе (WorkerW на Windows, уровень рабочего стола на macOS, по окну на монитор), экран блокировки, заставку, цикл рендера на wgpu, звук, now playing, погоду, часы, HUD, конфиг, установку и самообновление. Обои получают слот на каждый экран через <code>attach</code>, <code>step</code> идёт шагом 10 мс, <code>render</code> рисует кадр в общий render pass, поверх ядро кладёт панели HUD.</p>
+      <div class="diagram" role="img" aria-label="Схема: приложение bulb-engine, обои bulb-wallpaper и пакеты подключаются к ядру wallpaper-engine, ядро выводит на Windows, macOS, заставку и snapshot; отдельно самообновление">
+        <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs><rect class="box a" x="10" y="20" width="220" height="52" rx="10"/><text x="22" y="42">bulb-engine</text><text class="sub" x="22" y="60">app: registry</text><rect class="box m" x="10" y="110" width="220" height="52" rx="10"/><text x="22" y="132">bulb-wallpaper</text><text class="sub" x="22" y="150">depends on bulb</text><rect class="box c" x="10" y="200" width="220" height="52" rx="10"/><text x="22" y="222">packages</text><text class="sub" x="22" y="240">wallpaper.toml + WGSL</text><rect class="box g" x="290" y="20" width="200" height="232" rx="10"/><text x="302" y="42">wallpaper-engine</text><text class="sub" x="302" y="60">core, no bulb</text><text class="sub" x="302" y="90">trait Wallpaper</text><text class="sub" x="302" y="112">Signal: 64 bands</text><text class="sub" x="302" y="134">shader, packages</text><text class="sub" x="302" y="156">host, lock screen</text><text class="sub" x="302" y="178">HUD, config</text><text class="sub" x="302" y="200">install, update</text><rect class="box a" x="550" y="20" width="200" height="46" rx="10"/><text x="562" y="42">Windows</text><text class="sub" x="562" y="60">WorkerW, lock screen</text><rect class="box a" x="550" y="76" width="200" height="46" rx="10"/><text x="562" y="98">macOS</text><text class="sub" x="562" y="116">desktop, lock screen</text><rect class="box a" x="550" y="132" width="200" height="46" rx="10"/><text x="562" y="154">Bulb.saver</text><text class="sub" x="562" y="172">ScreenSaverView</text><rect class="box a" x="550" y="188" width="200" height="46" rx="10"/><text x="562" y="210">snapshot</text><text class="sub" x="562" y="228">PNG, no window</text><rect class="box g" x="290" y="268" width="200" height="52" rx="10"/><text x="302" y="290">self-update</text><text class="sub" x="302" y="308">GHCR + Sigstore</text><rect class="box g" x="550" y="268" width="200" height="52" rx="10"/><text x="562" y="290">probation</text><text class="sub" x="562" y="308">10 min, rollback</text><path class="wire" d="M230 46 L288 46"/><path class="wire" d="M230 136 L288 136"/><path class="wire" d="M230 226 L288 226"/><path class="wire" d="M490 136 L548 43"/><path class="wire" d="M490 136 L548 99"/><path class="wire" d="M490 136 L548 155"/><path class="wire" d="M490 136 L548 211"/><path class="wire" d="M490 294 L548 294"/></svg>
       </div>
     </section>
     <section>
       <h2>Общий сигнал</h2>
-      <p>Анализ звука один на все обои. <code>Signal</code> содержит 64 сглаженные полосы 0…1, общий уровень, <code>low</code> (полосы 0–7), <code>mid</code> (8–31), <code>high</code> (32–63), <code>beat</code> — 1 на всплеске низов выше скользящего среднего с затуханием ×0,9 за шаг, и <code>live</code> — пришли ли данные на этом шаге. Звук берётся через WASAPI loopback, ScreenCaptureKit или с колонки.</p>
+      <p>Звук анализируется один раз для всех обоев. <code>Signal</code> — это 64 сглаженные полосы 0…1, общий уровень, <code>low</code> (полосы 0–7), <code>mid</code> (8–31), <code>high</code> (32–63), <code>beat</code> (1 на всплеске низов выше скользящего среднего, дальше затухание ×0,9 за шаг) и <code>live</code>: пришли ли данные на этом шаге. Источник — WASAPI loopback, ScreenCaptureKit или колонка.</p>
     </section>
     <section>
-      <h2>Шейдерные обои</h2>
-      <p>Обои <code>shader</code> принимают фрагментный шейдер WGSL с точкой входа <code>fs_main</code>. Ядро ставит перед ним пролог: полноэкранный треугольник, uniform <code>wallpaper</code> с разрешением, временем, DPR, уровнями, <code>beat</code>, прогрессом трека, цветом акцента и 64 полосами, плюс функцию <code>band(i)</code>.</p>
-      <p>Если файл не читается или wgpu не принимает шейдер, ошибка уходит в лог, а на экране остаются встроенные обои.</p>
+      <h2>Пакеты обоев</h2>
+      <p>Пакет — каталог с <code>wallpaper.toml</code>, WGSL-шейдерами и картинками. В манифесте задаются параметры (шейдер видит их как поля <code>params</code>), текстуры из PNG или детерминированного шума, offscreen-цели и до 8 проходов. Цель с <code>feedback = true</code> хранит прошлый кадр, на этом построен след в примере <code>echo</code>.</p>
+      <p>При загрузке манифест, пути и граф проходов проверяются, каждый шейдер проходит парсер и валидатор naga до GPU. При любой ошибке в лог пишется причина, а экран получает обои по умолчанию. Раз в секунду движок сверяет размер и время изменения файлов пакета и при изменении пересобирает ресурсы перед следующим кадром. Если новая версия не прошла проверку, остаётся прежняя.</p>
+      <p>Кроме пакетов есть встроенные обои <code>shader</code>: один фрагментный шейдер с тем же прологом (uniform <code>wallpaper</code>, функция <code>band(i)</code>). Скриптов нет ни там, ни там.</p>
       <figure>
-        <img src="../img/engine-shader.jpg" alt="Встроенные обои shader (default.wgsl) в тишине, тот же движок. Справа HUD без данных сервера." loading="lazy">
-        <figcaption>Встроенные обои shader (default.wgsl) в тишине, тот же движок. Справа HUD без данных сервера.</figcaption>
+        <img src="../img/engine-aurora.jpg" alt="Пакет aurora из примеров, тот же snapshot без звука. Справа HUD без данных сервера." loading="lazy">
+        <figcaption>Пакет aurora из примеров, тот же snapshot без звука. Справа HUD без данных сервера.</figcaption>
       </figure>
     </section>
     <section>
       <h2>Выбор по экрану</h2>
-      <p><code>[wallpaper] name</code> задаёт обои по умолчанию, <code>[wallpaper.screens]</code> — обои для монитора по его имени. Неизвестное имя — ошибка загрузки конфига. Обои, выбранные хоть для одного экрана, создаются один раз и делят симуляцию между экранами. Старый конфиг без секции <code>[wallpaper]</code> даёт Bulb, как раньше.</p>
+      <p><code>[wallpaper] name</code> задаёт обои по умолчанию, <code>[wallpaper.screens]</code> — обои для монитора по его имени. Значение — имя из реестра (<code>bulb</code>, <code>shader</code>), имя пакета из каталога <code>dir</code> или путь к пакету. Обои, выбранные хотя бы для одного экрана, создаются один раз и делят симуляцию между экранами. Старый конфиг без <code>[wallpaper]</code> по-прежнему даёт Bulb.</p>
     </section>
     <section>
       <h2>Самообновление</h2>
-      <p>Раз в 6 часов движок на Windows берёт наибольший тег <code>X.Y.Z</code> из GHCR, сверяет sha256 каждого blob и exe, ставит новую версию рядом со старой и перезапускается. Новая версия проходит испытательный срок: 10 минут работы — старая удаляется, больше трёх падений на старте — откат, и эту версию движок больше не ставит.</p>
-      <p>Каждый файл перед заменой проходит Sigstore-проверку: цепочка Fulcio, SCT, запись Rekor, DSSE-подпись, digest файла, SAN сертификата на reusable workflow публикации в <code>develop</code>. Криптопровайдер свой, на <code>ring</code>, чтобы кросс-сборка под Windows через zig обошлась без C.</p>
+      <p>Раз в 6 часов движок на Windows берёт наибольший тег <code>X.Y.Z</code> из GHCR, сверяет sha256 каждого blob и exe, ставит новую версию рядом со старой и перезапускается. Новая версия сначала на испытательном сроке: если проработала 10 минут, старая удаляется; если упала на старте больше трёх раз, движок откатывается и эту версию больше не ставит.</p>
+      <p>Перед заменой каждый файл проходит Sigstore-проверку: цепочка Fulcio, SCT, запись Rekor, DSSE-подпись, digest файла и SAN сертификата, который должен указывать на reusable workflow публикации в <code>develop</code>. Криптопровайдер свой, на <code>ring</code>: так кросс-сборке под Windows через zig не нужен C.</p>
     </section>
     <section>
       <h2>Почему имя осталось Bulb</h2>
-      <p>Бинарник, задачи планировщика, бандл, LaunchAgent, путь конфига, OCI-артефакт и имя субъекта в provenance остались прежними. От них зависят самообновление, разрешения TCC на macOS и проверка DLL в logon provider. Переименование потребовало бы двухфазного релиза, и ошибка в нём оставила бы установленные машины без обновлений. Поменялась только структура кода.</p>
+      <p>Бинарник, задачи планировщика, бандл, LaunchAgent, путь конфига, OCI-артефакт и имя субъекта в provenance не менялись. От них зависят самообновление, разрешения TCC на macOS и проверка DLL в logon provider. Переименование потребовало бы двухфазного релиза, и ошибка в нём оставила бы установленные машины без обновлений. Поэтому поменялась только структура кода.</p>
     </section>
     <section>
       <h2>Исходники</h2>
       <ul class="src">
-        <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb/engine" target="_blank" rel="noopener">solutions/bulb/engine</a><span>движок, README с установкой</span></li>
-        <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb/engine/src/wallpaper" target="_blank" rel="noopener">solutions/bulb/engine/src/wallpaper</a><span>трейт Wallpaper, обои bulb и shader</span></li>
-        <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb/engine/docs/WALLPAPERS.md" target="_blank" rel="noopener">solutions/bulb/engine/docs/WALLPAPERS.md</a><span>API обоев и конфиг</span></li>
+        <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb/engine/core" target="_blank" rel="noopener">solutions/bulb/engine/core</a><span>ядро wallpaper-engine</span></li>
+        <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb/engine/wallpapers/bulb" target="_blank" rel="noopener">solutions/bulb/engine/wallpapers/bulb</a><span>Bulb как обои</span></li>
+        <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb/engine/wallpapers/packages" target="_blank" rel="noopener">solutions/bulb/engine/wallpapers/packages</a><span>примеры пакетов aurora и echo</span></li>
+        <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb/engine/docs/WALLPAPERS.md" target="_blank" rel="noopener">solutions/bulb/engine/docs/WALLPAPERS.md</a><span>API обоев, пакеты, конфиг</span></li>
         <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb/engine/saver" target="_blank" rel="noopener">solutions/bulb/engine/saver</a><span>заставка macOS</span></li>
       </ul>
     </section>
@@ -95,58 +98,61 @@
     <header>
       <p class="kicker">solutions/bulb/engine · Rust · wgpu · WGSL</p>
       <h1>Wallpaper engine</h1>
-      <p class="lead">A native wallpaper engine in Rust. The core owns the desktop, lock screen, screensaver, audio, HUD and updates; wallpapers draw the picture through the <code>Wallpaper</code> trait. Bulb is one wallpaper, the other built-in one is your own WGSL fragment shader.</p>
+      <p class="lead">A native Rust wallpaper engine for Windows and macOS. The core owns the desktop, lock screen, screensaver, audio, HUD and updates; wallpapers draw the picture. Bulb is one of them. There is also a WGSL shader wallpaper and wallpaper packages that load without a rebuild.</p>
     </header>
     <dl class="facts">
-      <div><dt>2</dt><dd>built-in wallpapers: bulb and shader</dd></div>
+      <div><dt>3</dt><dd>crates: core, Bulb, app</dd></div>
       <div><dt>64</dt><dd>bands in the shared Signal</dd></div>
-      <div><dt>10 ms</dt><dd>fixed simulation step</dd></div>
-      <div><dt>~17k</dt><dd>lines of Rust in the engine</dd></div>
+      <div><dt>up to 8</dt><dd>WGSL passes per package</dd></div>
+      <div><dt>~19k</dt><dd>lines of Rust, ~17.8k of them in the core</dd></div>
     </dl>
     <figure>
-      <img src="../img/engine-snapshot.jpg" alt="The bulb wallpaper in snapshot mode, 1920×1080, no audio. A real render, scaled to 1600 px." loading="lazy">
-      <figcaption>The bulb wallpaper in snapshot mode, 1920×1080, no audio. A real render, scaled to 1600 px.</figcaption>
+      <img src="../img/engine-snapshot.jpg" alt="The bulb wallpaper in snapshot mode, 1920×1080, no audio. Rendered on a Mac, scaled to 1600 px." loading="lazy">
+      <figcaption>The bulb wallpaper in snapshot mode, 1920×1080, no audio. Rendered on a Mac, scaled to 1600 px.</figcaption>
     </figure>
     <section>
-      <h2>Core and wallpapers</h2>
-      <p>Before #572 the engine and Bulb were one thing. Now the core does not know what a wallpaper draws. It owns the desktop window (WorkerW on Windows, desktop level on macOS, one window per monitor, mixed DPI, rebuild after sleep and Explorer restarts), the wgpu render loop, audio, now playing, weather, clock, HUD, config, install and self-update.</p>
-      <p>Wallpapers run in process and are written in Rust; there is no scripting. For every screen, screensaver view or snapshot frame the core calls <code>attach</code> and gets a slot that holds GPU resources. <code>step</code> runs at a fixed 10 ms, <code>render</code> draws every frame into a shared render pass, and the core then draws the HUD, clock and track panels into the same pass. The same path produces lock screen and screensaver frames.</p>
-      <div class="diagram" role="img" aria-label="Diagram: audio, Signal and HUD data feed the core, the core calls the Wallpaper trait with bulb and shader wallpapers, the render pass goes to Windows, macOS, the screensaver and snapshot; self-update on the side">
-        <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs><rect class="box c" x="10" y="20" width="200" height="52" rx="10"/><text x="22" y="42">audio</text><text class="sub" x="22" y="60">WASAPI · SCK · station</text><rect class="box c" x="10" y="100" width="200" height="52" rx="10"/><text x="22" y="122">Signal</text><text class="sub" x="22" y="140">64 bands, level, beat</text><rect class="box c" x="10" y="180" width="200" height="52" rx="10"/><text x="22" y="202">HUD, media, time</text><text class="sub" x="22" y="220">weather, track, clock</text><rect class="box m" x="275" y="20" width="210" height="52" rx="10"/><text x="287" y="42">trait Wallpaper</text><text class="sub" x="287" y="60">step 10 ms · render</text><rect class="box m" x="275" y="100" width="100" height="52" rx="10"/><text x="287" y="122">bulb</text><text class="sub" x="287" y="140">Scene</text><rect class="box m" x="385" y="100" width="100" height="52" rx="10"/><text x="397" y="122">shader</text><text class="sub" x="397" y="140">WGSL</text><rect class="box m" x="275" y="180" width="210" height="52" rx="10"/><text x="287" y="202">render pass</text><text class="sub" x="287" y="220">wallpaper, then HUD</text><rect class="box a" x="550" y="10" width="200" height="46" rx="10"/><text x="562" y="32">Windows</text><text class="sub" x="562" y="50">WorkerW, lock screen</text><rect class="box a" x="550" y="66" width="200" height="46" rx="10"/><text x="562" y="88">macOS</text><text class="sub" x="562" y="106">desktop, lock screen</text><rect class="box a" x="550" y="122" width="200" height="46" rx="10"/><text x="562" y="144">Bulb.saver</text><text class="sub" x="562" y="162">ScreenSaverView</text><rect class="box a" x="550" y="178" width="200" height="46" rx="10"/><text x="562" y="200">snapshot</text><text class="sub" x="562" y="218">PNG, no window</text><rect class="box g" x="275" y="262" width="210" height="52" rx="10"/><text x="287" y="284">self-update</text><text class="sub" x="287" y="302">GHCR + Sigstore</text><rect class="box g" x="550" y="262" width="200" height="52" rx="10"/><text x="562" y="284">probation</text><text class="sub" x="562" y="302">10 min, rollback</text><path class="wire" d="M210 46 L273 46"/><path class="wire" d="M210 126 L273 60"/><path class="wire" d="M380 72 L330 98"/><path class="wire" d="M380 72 L430 98"/><path class="wire" d="M380 152 L380 178"/><path class="wire" d="M210 206 L273 206"/><path class="wire" d="M485 206 L548 33"/><path class="wire" d="M485 206 L548 89"/><path class="wire" d="M485 206 L548 145"/><path class="wire" d="M485 206 L548 201"/><path class="wire" d="M485 288 L548 288"/></svg>
+      <h2>Three crates</h2>
+      <p>The <code>wallpaper-engine</code> core (<code>core/</code>) does not depend on the <code>bulb</code> crate. Bulb lives in <code>bulb-wallpaper</code>, and the <code>bulb-engine</code> app builds the wallpaper registry from the core and Bulb. The core builds and tests without Bulb.</p>
+      <p>Audio features are copied into the core, and a test checks they match <code>bulb</code> bit for bit. The <code>bulb</code> crate also builds for wasm and Android, and pulling it into the core for 120 lines of DSP costs more than keeping a tested copy.</p>
+      <p>The core owns the desktop window (WorkerW on Windows, desktop level on macOS, one window per monitor), the lock screen, the screensaver, the wgpu render loop, audio, now playing, weather, clock, HUD, config, install and self-update. A wallpaper gets a slot per screen through <code>attach</code>, <code>step</code> runs every 10 ms, <code>render</code> draws into a shared render pass, and the core draws the HUD panels on top.</p>
+      <div class="diagram" role="img" aria-label="Diagram: the bulb-engine app, the bulb-wallpaper crate and packages plug into the wallpaper-engine core, which outputs to Windows, macOS, the screensaver and snapshot; self-update on the side">
+        <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs><rect class="box a" x="10" y="20" width="220" height="52" rx="10"/><text x="22" y="42">bulb-engine</text><text class="sub" x="22" y="60">app: registry</text><rect class="box m" x="10" y="110" width="220" height="52" rx="10"/><text x="22" y="132">bulb-wallpaper</text><text class="sub" x="22" y="150">depends on bulb</text><rect class="box c" x="10" y="200" width="220" height="52" rx="10"/><text x="22" y="222">packages</text><text class="sub" x="22" y="240">wallpaper.toml + WGSL</text><rect class="box g" x="290" y="20" width="200" height="232" rx="10"/><text x="302" y="42">wallpaper-engine</text><text class="sub" x="302" y="60">core, no bulb</text><text class="sub" x="302" y="90">trait Wallpaper</text><text class="sub" x="302" y="112">Signal: 64 bands</text><text class="sub" x="302" y="134">shader, packages</text><text class="sub" x="302" y="156">host, lock screen</text><text class="sub" x="302" y="178">HUD, config</text><text class="sub" x="302" y="200">install, update</text><rect class="box a" x="550" y="20" width="200" height="46" rx="10"/><text x="562" y="42">Windows</text><text class="sub" x="562" y="60">WorkerW, lock screen</text><rect class="box a" x="550" y="76" width="200" height="46" rx="10"/><text x="562" y="98">macOS</text><text class="sub" x="562" y="116">desktop, lock screen</text><rect class="box a" x="550" y="132" width="200" height="46" rx="10"/><text x="562" y="154">Bulb.saver</text><text class="sub" x="562" y="172">ScreenSaverView</text><rect class="box a" x="550" y="188" width="200" height="46" rx="10"/><text x="562" y="210">snapshot</text><text class="sub" x="562" y="228">PNG, no window</text><rect class="box g" x="290" y="268" width="200" height="52" rx="10"/><text x="302" y="290">self-update</text><text class="sub" x="302" y="308">GHCR + Sigstore</text><rect class="box g" x="550" y="268" width="200" height="52" rx="10"/><text x="562" y="290">probation</text><text class="sub" x="562" y="308">10 min, rollback</text><path class="wire" d="M230 46 L288 46"/><path class="wire" d="M230 136 L288 136"/><path class="wire" d="M230 226 L288 226"/><path class="wire" d="M490 136 L548 43"/><path class="wire" d="M490 136 L548 99"/><path class="wire" d="M490 136 L548 155"/><path class="wire" d="M490 136 L548 211"/><path class="wire" d="M490 294 L548 294"/></svg>
       </div>
     </section>
     <section>
       <h2>Shared signal</h2>
-      <p>Audio is analysed once for all wallpapers. <code>Signal</code> carries 64 smoothed bands in 0…1, the overall level, <code>low</code> (bands 0–7), <code>mid</code> (8–31), <code>high</code> (32–63), <code>beat</code> (1 on a bass spike above the moving average, then ×0.9 decay per step) and <code>live</code>, whether data arrived this step. Audio comes from WASAPI loopback, ScreenCaptureKit or the speaker.</p>
+      <p>Audio is analysed once for all wallpapers. <code>Signal</code> is 64 smoothed bands in 0…1, the overall level, <code>low</code> (bands 0–7), <code>mid</code> (8–31), <code>high</code> (32–63), <code>beat</code> (1 on a bass spike above the moving average, then ×0.9 decay per step) and <code>live</code>, whether data arrived this step. The source is WASAPI loopback, ScreenCaptureKit or the speaker.</p>
     </section>
     <section>
-      <h2>Shader wallpapers</h2>
-      <p>The <code>shader</code> wallpaper takes a WGSL fragment shader with an <code>fs_main</code> entry point. The core prepends a prelude: a fullscreen triangle, a <code>wallpaper</code> uniform with resolution, time, DPR, levels, <code>beat</code>, track progress, accent colour and the 64 bands, and a <code>band(i)</code> helper.</p>
-      <p>If the file cannot be read or wgpu rejects the shader, the error goes to the log and the built-in wallpaper stays on screen.</p>
+      <h2>Wallpaper packages</h2>
+      <p>A package is a directory with <code>wallpaper.toml</code>, WGSL shaders and images. The manifest declares parameters (shaders see them as <code>params</code> fields), textures from PNG or deterministic noise, offscreen targets and up to 8 passes. A target with <code>feedback = true</code> keeps the previous frame; the trail in the <code>echo</code> example is built on that.</p>
+      <p>On load the manifest, paths and pass graph are checked, and every shader goes through the naga parser and validator before it reaches the GPU. Any error is logged and the screen gets the default wallpaper. Once a second the engine compares file sizes and modification times in the package and rebuilds GPU resources before the next frame. If the new version fails the checks, the old one stays.</p>
+      <p>Besides packages there is the built-in <code>shader</code> wallpaper: a single fragment shader with the same prelude (the <code>wallpaper</code> uniform and <code>band(i)</code>). Neither has scripting.</p>
       <figure>
-        <img src="../img/engine-shader.jpg" alt="The built-in shader wallpaper (default.wgsl) in silence, same engine. The HUD on the right has no server data." loading="lazy">
-        <figcaption>The built-in shader wallpaper (default.wgsl) in silence, same engine. The HUD on the right has no server data.</figcaption>
+        <img src="../img/engine-aurora.jpg" alt="The aurora example package, same snapshot without audio. The HUD on the right has no server data." loading="lazy">
+        <figcaption>The aurora example package, same snapshot without audio. The HUD on the right has no server data.</figcaption>
       </figure>
     </section>
     <section>
       <h2>Per-screen choice</h2>
-      <p><code>[wallpaper] name</code> sets the default, <code>[wallpaper.screens]</code> maps a monitor name to a wallpaper. An unknown name fails config loading. A wallpaper chosen for at least one screen is created once and shares its simulation across screens. An old config without <code>[wallpaper]</code> still gets Bulb.</p>
+      <p><code>[wallpaper] name</code> sets the default, <code>[wallpaper.screens]</code> maps a monitor name to a wallpaper. A value is a registry name (<code>bulb</code>, <code>shader</code>), a package name from the <code>dir</code> directory or a path to a package. A wallpaper chosen for at least one screen is created once and shares its simulation across screens. An old config without <code>[wallpaper]</code> still gets Bulb.</p>
     </section>
     <section>
       <h2>Self-update</h2>
-      <p>Every 6 hours the Windows engine takes the highest <code>X.Y.Z</code> tag from GHCR, checks the sha256 of every blob and of the exe, puts the new version next to the old one and relaunches. The new version runs on probation: after 10 minutes the old one is deleted; after more than three crashes on start the engine rolls back and never installs that version again.</p>
-      <p>Before replacement every file passes Sigstore verification: Fulcio chain, SCT, Rekor entry, DSSE signature, file digest, and a certificate SAN that names the publishing reusable workflow on <code>develop</code>. The crypto provider is a custom one on <code>ring</code>, so the zig cross-build for Windows needs no C.</p>
+      <p>Every 6 hours the Windows engine takes the highest <code>X.Y.Z</code> tag from GHCR, checks the sha256 of every blob and of the exe, puts the new version next to the old one and relaunches. The new version starts on probation: after 10 minutes of uptime the old one is deleted; after more than three crashes on start the engine rolls back and never installs that version again.</p>
+      <p>Before replacement every file passes Sigstore verification: Fulcio chain, SCT, Rekor entry, DSSE signature, file digest, and a certificate SAN that must name the publishing reusable workflow on <code>develop</code>. The crypto provider is a custom one on <code>ring</code>, so the zig cross-build for Windows needs no C.</p>
     </section>
     <section>
       <h2>Why it is still called Bulb</h2>
-      <p>The binary, scheduler tasks, bundle, LaunchAgent, config path, OCI artifact and provenance subject name stayed the same. Self-update, macOS TCC permissions and the logon provider DLL check depend on them. Renaming would need a two-phase release, and a mistake there would leave installed machines without updates. Only the code structure changed.</p>
+      <p>The binary, scheduler tasks, bundle, LaunchAgent, config path, OCI artifact and provenance subject name did not change. Self-update, macOS TCC permissions and the logon provider DLL check depend on them. Renaming would need a two-phase release, and a mistake there would leave installed machines without updates. So only the code structure changed.</p>
     </section>
     <section>
       <h2>Source</h2>
       <ul class="src">
-        <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb/engine" target="_blank" rel="noopener">solutions/bulb/engine</a><span>engine, README with install steps</span></li>
-        <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb/engine/src/wallpaper" target="_blank" rel="noopener">solutions/bulb/engine/src/wallpaper</a><span>Wallpaper trait, bulb and shader wallpapers</span></li>
-        <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb/engine/docs/WALLPAPERS.md" target="_blank" rel="noopener">solutions/bulb/engine/docs/WALLPAPERS.md</a><span>wallpaper API and config</span></li>
+        <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb/engine/core" target="_blank" rel="noopener">solutions/bulb/engine/core</a><span>wallpaper-engine core</span></li>
+        <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb/engine/wallpapers/bulb" target="_blank" rel="noopener">solutions/bulb/engine/wallpapers/bulb</a><span>Bulb as a wallpaper</span></li>
+        <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb/engine/wallpapers/packages" target="_blank" rel="noopener">solutions/bulb/engine/wallpapers/packages</a><span>example packages aurora and echo</span></li>
+        <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb/engine/docs/WALLPAPERS.md" target="_blank" rel="noopener">solutions/bulb/engine/docs/WALLPAPERS.md</a><span>wallpaper API, packages, config</span></li>
         <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb/engine/saver" target="_blank" rel="noopener">solutions/bulb/engine/saver</a><span>macOS screensaver</span></li>
       </ul>
     </section>
