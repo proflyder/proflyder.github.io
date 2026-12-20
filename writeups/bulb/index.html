@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru" data-title-ru="Bulb — визуализация музыки · Proflyder" data-title-en="Bulb — music visualization · Proflyder" data-desc-ru="Bulb: библиотека визуализации музыки на Rust с одним ядром для браузера, Windows, Android и C." data-desc-en="Bulb: a Rust music visualization library with one core for the browser, Windows, Android and C.">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulb — визуализация музыки · Proflyder</title>
+  <meta name="description" content="Bulb: библиотека визуализации музыки на Rust с одним ядром для браузера, Windows, Android и C.">
+  <meta name="theme-color" content="#0c0824">
+  <link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../../writeups/writeups.css">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang'), saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var lang = q || saved || ((navigator.language || 'ru').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en');
+      document.documentElement.lang = lang === 'en' ? 'en' : 'ru';
+    })();
+  </script>
+</head>
+<body>
+  <nav class="tools" aria-label="Навигация" data-aria-ru="Навигация" data-aria-en="Navigation">
+    <a class="back" href="../"><span data-block="ru">← Разборы</span><span data-block="en">← Write-ups</span></a>
+    <div class="lang" role="group" aria-label="Язык" data-aria-ru="Язык" data-aria-en="Language">
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </nav>
+
+  <article class="page" lang="ru" data-block="ru">
+    <header>
+      <p class="kicker">solutions/bulb · Rust · WGSL · Wasm</p>
+      <h1>Bulb</h1>
+      <p class="lead">Библиотека визуализации музыки. Звук вдавливает край прозрачной капли, по складке бежит свет, изнанка медленно меняет цвет. Одно ядро на Rust рисует это в браузере, на Windows, на Android и в нативных обоях.</p>
+    </header>
+    <dl class="facts">
+      <div><dt>10 мс</dt><dd>шаг анализа звука</dd></div>
+      <div><dt>120 / 320 мс</dt><dd>постоянные времени роста и спада</dd></div>
+      <div><dt>0,23 мс</dt><dd>p95 прохода 4K на RTX 5070, замер 0.3.1</dd></div>
+      <div><dt>16K</dt><dd>наибольшая проверенная сетка, p95 около 3,8 мс</dd></div>
+    </dl>
+    <figure>
+      <img src="../img/engine-snapshot.jpg" alt="Кадр движка, режим snapshot, 1920×1080, без звука. Рендер на этом Mac, уменьшен до 1600 px." loading="lazy">
+      <figcaption>Кадр движка, режим snapshot, 1920×1080, без звука. Рендер на этом Mac, уменьшен до 1600 px.</figcaption>
+    </figure>
+    <section>
+      <h2>Что это</h2>
+      <p>Bulb принимает PCM или уже посчитанные признаки и отдаёт готовый виджет, прозрачный слой или данные для своей графики. Один анализ может вести несколько сцен и экранов. Палитра, фон, прозрачность, плавность и связь с музыкой меняются на ходу, без перезапуска звука.</p>
+      <p>Разрешение задаёт хост: по умолчанию каждый пиксель выхода считается в родной сетке, у каждого вида свой renderScale.</p>
+    </section>
+    <section>
+      <h2>Устройство</h2>
+      <p>Ядро — крейт <code>bulb</code>: <code>Analyzer</code> режет звук на шаги по 10 мс и считает уровень, <code>Scene</code> держит состояние движения, материалы написаны на WGSL. Поверх ядра — Wasm-мост для браузера, C ABI для чужих хостов и JNI-слой для Android. Android-библиотека собирается из исходников через Bazel, готовых <code>.a</code> в Git нет.</p>
+      <div class="diagram" role="img" aria-label="Схема: звук идёт в Analyzer, затем в Scene и шейдеры, оттуда в веб-плеер, Windows-хост, C ABI, Android и нативный движок">
+        <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs><rect class="box c" x="10" y="20" width="170" height="52" rx="10"/><text x="22" y="42">PCM / features</text><text class="sub" x="22" y="60">mic, loopback, file</text><rect class="box c" x="10" y="120" width="170" height="52" rx="10"/><text x="22" y="142">Analyzer</text><text class="sub" x="22" y="160">10 ms step, level</text><rect class="box m" x="250" y="70" width="200" height="52" rx="10"/><text x="262" y="92">Scene</text><text class="sub" x="262" y="110">motion state, slope k</text><rect class="box m" x="250" y="170" width="200" height="52" rx="10"/><text x="262" y="192">WGSL</text><text class="sub" x="262" y="210">tide · ribbon · spill</text><rect class="box a" x="530" y="10" width="220" height="46" rx="10"/><text x="542" y="32">Web player / widget</text><text class="sub" x="542" y="50">Wasm + WebGL2</text><rect class="box a" x="530" y="70" width="220" height="46" rx="10"/><text x="542" y="92">Windows host</text><text class="sub" x="542" y="110">wgpu, process loopback</text><rect class="box a" x="530" y="130" width="220" height="46" rx="10"/><text x="542" y="152">C ABI 1</text><text class="sub" x="542" y="170">include/bulb.h</text><rect class="box a" x="530" y="190" width="220" height="46" rx="10"/><text x="542" y="212">Android</text><text class="sub" x="542" y="230">JNI, Motion, BulbLayer</text><rect class="box g" x="530" y="250" width="220" height="46" rx="10"/><text x="542" y="272">bulb-engine</text><text class="sub" x="542" y="290">native wallpaper</text><path class="wire" d="M95 72 L95 118"/><path class="wire" d="M180 146 L248 100"/><path class="wire" d="M350 122 L350 168"/><path class="wire" d="M450 96 L528 33"/><path class="wire" d="M450 96 L528 93"/><path class="wire" d="M450 96 L528 153"/><path class="wire" d="M450 96 L528 213"/><path class="wire" d="M450 196 L528 272"/></svg>
+      </div>
+    </section>
+    <section>
+      <h2>Решения</h2>
+      <ul>
+        <li>Уровень берётся как RMS после удаления постоянной составляющей, до нормализации спектра. Иначе тихая и громкая музыка выглядят одинаково.</li>
+        <li>Отклик на тихий звук — одна непрерывная кривая <code>1 + 99·k·x / (1 + (k−1)·x)</code> с наклоном k от 1 до 20 (по умолчанию 9). Нет точки переключения, на которой картинка дёргается.</li>
+        <li>Громкость меняет скорость течения и силу деформации, но не прозрачность сцены. В тишине фаза продолжает двигаться.</li>
+        <li>У стиля есть проверяемый контрольный жест: два удара через 180 мс сходятся в одной световой дуге через 280 мс от первого. Это проверяется по кадрам.</li>
+        <li>Повторяемость: после смены масштаба 100/75/150/100% кадр на 1,06 с совпал по числу ярких пикселей и сумме RGB.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Исходники</h2>
+      <ul class="src">
+        <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb" target="_blank" rel="noopener">solutions/bulb</a><span>ядро, README и проектные документы</span></li>
+        <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb/src" target="_blank" rel="noopener">solutions/bulb/src</a><span>Scene, Analyzer, C ABI, Wasm-мост</span></li>
+        <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb/shaders" target="_blank" rel="noopener">solutions/bulb/shaders</a><span>материалы WGSL</span></li>
+        <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb/android" target="_blank" rel="noopener">solutions/bulb/android</a><span>JNI и Kotlin-обвязка</span></li>
+      </ul>
+    </section>
+    <p class="next">Дальше: <a href="../bulb-engine/">нативный движок обоев Bulb</a>.</p>
+  </article>
+
+  <article class="page" lang="en" data-block="en">
+    <header>
+      <p class="kicker">solutions/bulb · Rust · WGSL · Wasm</p>
+      <h1>Bulb</h1>
+      <p class="lead">A music visualization library. Sound presses the edge of a translucent drop, light runs along a fold, the inner side slowly changes colour. One Rust core draws it in the browser, on Windows, on Android and as a native wallpaper.</p>
+    </header>
+    <dl class="facts">
+      <div><dt>10 ms</dt><dd>audio analysis step</dd></div>
+      <div><dt>120 / 320 ms</dt><dd>attack and release time constants</dd></div>
+      <div><dt>0.23 ms</dt><dd>p95 for a 4K pass on an RTX 5070, measured on 0.3.1</dd></div>
+      <div><dt>16K</dt><dd>largest grid tested, p95 about 3.8 ms</dd></div>
+    </dl>
+    <figure>
+      <img src="../img/engine-snapshot.jpg" alt="An engine frame from snapshot mode, 1920×1080, no audio. Rendered on a Mac, scaled to 1600 px." loading="lazy">
+      <figcaption>An engine frame from snapshot mode, 1920×1080, no audio. Rendered on a Mac, scaled to 1600 px.</figcaption>
+    </figure>
+    <section>
+      <h2>What it is</h2>
+      <p>Bulb takes PCM or precomputed features and returns a ready widget, a transparent layer or data for your own graphics. One analysis can drive several scenes and screens. Palette, background, opacity, smoothing and how tightly it follows the music all change at runtime without restarting audio.</p>
+      <p>The host sets the resolution: by default every output pixel is computed on the native grid, and each view has its own renderScale.</p>
+    </section>
+    <section>
+      <h2>How it is built</h2>
+      <p>The core is the <code>bulb</code> crate: <code>Analyzer</code> cuts audio into 10 ms steps and measures level, <code>Scene</code> holds the motion state, materials are WGSL. On top sit a Wasm bridge for the browser, a C ABI for foreign hosts and a JNI layer for Android. The Android library builds from source with Bazel; no prebuilt <code>.a</code> files in Git.</p>
+      <div class="diagram" role="img" aria-label="Diagram: audio goes to the Analyzer, then to Scene and shaders, then to the web player, Windows host, C ABI, Android and the native engine">
+        <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs><rect class="box c" x="10" y="20" width="170" height="52" rx="10"/><text x="22" y="42">PCM / features</text><text class="sub" x="22" y="60">mic, loopback, file</text><rect class="box c" x="10" y="120" width="170" height="52" rx="10"/><text x="22" y="142">Analyzer</text><text class="sub" x="22" y="160">10 ms step, level</text><rect class="box m" x="250" y="70" width="200" height="52" rx="10"/><text x="262" y="92">Scene</text><text class="sub" x="262" y="110">motion state, slope k</text><rect class="box m" x="250" y="170" width="200" height="52" rx="10"/><text x="262" y="192">WGSL</text><text class="sub" x="262" y="210">tide · ribbon · spill</text><rect class="box a" x="530" y="10" width="220" height="46" rx="10"/><text x="542" y="32">Web player / widget</text><text class="sub" x="542" y="50">Wasm + WebGL2</text><rect class="box a" x="530" y="70" width="220" height="46" rx="10"/><text x="542" y="92">Windows host</text><text class="sub" x="542" y="110">wgpu, process loopback</text><rect class="box a" x="530" y="130" width="220" height="46" rx="10"/><text x="542" y="152">C ABI 1</text><text class="sub" x="542" y="170">include/bulb.h</text><rect class="box a" x="530" y="190" width="220" height="46" rx="10"/><text x="542" y="212">Android</text><text class="sub" x="542" y="230">JNI, Motion, BulbLayer</text><rect class="box g" x="530" y="250" width="220" height="46" rx="10"/><text x="542" y="272">bulb-engine</text><text class="sub" x="542" y="290">native wallpaper</text><path class="wire" d="M95 72 L95 118"/><path class="wire" d="M180 146 L248 100"/><path class="wire" d="M350 122 L350 168"/><path class="wire" d="M450 96 L528 33"/><path class="wire" d="M450 96 L528 93"/><path class="wire" d="M450 96 L528 153"/><path class="wire" d="M450 96 L528 213"/><path class="wire" d="M450 196 L528 272"/></svg>
+      </div>
+    </section>
+    <section>
+      <h2>Decisions</h2>
+      <ul>
+        <li>Level is RMS after removing DC offset, taken before spectrum normalisation. Otherwise quiet and loud music look the same.</li>
+        <li>Response to quiet sound is one continuous curve <code>1 + 99·k·x / (1 + (k−1)·x)</code> with slope k from 1 to 20 (default 9). There is no switch point where the picture jumps.</li>
+        <li>Volume changes flow speed and deformation strength, never scene opacity. In silence the phase keeps moving.</li>
+        <li>The style has a testable reference gesture: two hits 180 ms apart meet in one light arc 280 ms after the first. It is checked frame by frame.</li>
+        <li>Repeatability: after scaling 100/75/150/100%, the frame at 1.06 s matched in bright pixel count and RGB sum.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Source</h2>
+      <ul class="src">
+        <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb" target="_blank" rel="noopener">solutions/bulb</a><span>core, README and design documents</span></li>
+        <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb/src" target="_blank" rel="noopener">solutions/bulb/src</a><span>Scene, Analyzer, C ABI, Wasm bridge</span></li>
+        <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb/shaders" target="_blank" rel="noopener">solutions/bulb/shaders</a><span>WGSL materials</span></li>
+        <li><a href="https://github.com/proflyder/monorepo/tree/develop/solutions/bulb/android" target="_blank" rel="noopener">solutions/bulb/android</a><span>JNI and Kotlin wrapper</span></li>
+      </ul>
+    </section>
+    <p class="next">Next: <a href="../bulb-engine/">the native Bulb wallpaper engine</a>.</p>
+  </article>
+  <script src="../../writeups/writeups.js"></script>
+</body>
+</html>

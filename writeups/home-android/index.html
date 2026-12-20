@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru" data-title-ru="Home — Android-клиент · Proflyder" data-title-en="Home — Android client · Proflyder" data-desc-ru="Android-клиент домашнего сервера: Kotlin, Bazel, Metro DI, одна Activity, фичи с разделением api и impl." data-desc-en="An Android client for a home server: Kotlin, Bazel, Metro DI, one Activity, features split into api and impl.">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home — Android-клиент · Proflyder</title>
+  <meta name="description" content="Android-клиент домашнего сервера: Kotlin, Bazel, Metro DI, одна Activity, фичи с разделением api и impl.">
+  <meta name="theme-color" content="#0c0824">
+  <link rel="icon" href="../../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../../writeups/writeups.css">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang'), saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var lang = q || saved || ((navigator.language || 'ru').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en');
+      document.documentElement.lang = lang === 'en' ? 'en' : 'ru';
+    })();
+  </script>
+</head>
+<body>
+  <nav class="tools" aria-label="Навигация" data-aria-ru="Навигация" data-aria-en="Navigation">
+    <a class="back" href="../"><span data-block="ru">← Разборы</span><span data-block="en">← Write-ups</span></a>
+    <div class="lang" role="group" aria-label="Язык" data-aria-ru="Язык" data-aria-en="Language">
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </nav>
+
+  <article class="page" lang="ru" data-block="ru">
+    <header>
+      <p class="kicker">projects/mobile/android · Kotlin · Bazel · Metro</p>
+      <h1>Home для Android</h1>
+      <p class="lead">Приложение, через которое я управляю домашним сервером: будильники, таймеры и напоминания, музыка на колонке, чат с ассистентом, сценарии и состояние системы. Расписание исполняет сервер; телефон управляет его состоянием и может быть ещё одним каналом доставки уведомлений.</p>
+    </header>
+    <dl class="facts">
+      <div><dt>18</dt><dd>фич, каждая — модули api и impl</dd></div>
+      <div><dt>~50 тыс.</dt><dd>строк Kotlin</dd></div>
+      <div><dt>326</dt><dd>файлов тестов</dd></div>
+      <div><dt>1</dt><dd>Activity, экраны — Fragment</dd></div>
+    </dl>
+    <section>
+      <h2>Почему в монорепо</h2>
+      <p>Приложение живёт рядом с сервером, поэтому контракты <code>home.v1</code> и клиент меняются одним PR, а сборка — тот же корневой Bazel, что у остальных юнитов, без отдельного Gradle-проекта. UI — Android Views, DI — на этапе компиляции.</p>
+    </section>
+    <section>
+      <h2>Устройство</h2>
+      <ul>
+        <li>Одна Activity отвечает только за chrome. Экраны — Fragment за типизированными маршрутами; фича наружу отдаёт только <code>api</code>.</li>
+        <li>DI — Metro, compiler plugin: граф собирается при компиляции, без рефлексии и kapt.</li>
+        <li>Сеть: Retrofit/OkHttp и Connect-клиенты для protobuf API сервера. Токен лежит в Keystore.</li>
+        <li>Доступ по токену: приложение читает <code>/v1/me</code> и прячет вкладки, настройки и действия, модуля которых у токена нет. На <code>403 module_forbidden</code> перечитывает доступ не чаще раза в 3 секунды.</li>
+        <li>Списки с курсорами собраны из общих частей: <code>PagedList</code> владеет единственным <code>StateFlow</code>, редьюсер чистый и тестируется без корутин, удаление с undo откатывает только изменённые ключи.</li>
+      </ul>
+      <div class="diagram" role="img" aria-label="Схема модулей: app, api и impl фич, core-модули навигации, данных, сети, дизайн-системы, доступа и граф Metro">
+        <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs><rect class="box m" x="10" y="20" width="220" height="52" rx="10"/><text x="22" y="42">app</text><text class="sub" x="22" y="60">one Activity, AppGraph</text><rect class="box c" x="270" y="20" width="230" height="52" rx="10"/><text x="282" y="42">features/*/api</text><text class="sub" x="282" y="60">routes, contracts</text><rect class="box c" x="540" y="20" width="210" height="52" rx="10"/><text x="552" y="42">features/*/impl</text><text class="sub" x="552" y="60">Fragments, ViewModels</text><rect class="box a" x="10" y="130" width="220" height="52" rx="10"/><text x="22" y="152">core/navigation</text><text class="sub" x="22" y="170">typed routes, router</text><rect class="box a" x="270" y="130" width="230" height="52" rx="10"/><text x="282" y="152">core/data</text><text class="sub" x="282" y="170">PagedList, EntityStore</text><rect class="box a" x="540" y="130" width="210" height="52" rx="10"/><text x="552" y="152">core/network</text><text class="sub" x="552" y="170">Retrofit, Connect</text><rect class="box g" x="10" y="230" width="220" height="52" rx="10"/><text x="22" y="252">core/designsystem</text><text class="sub" x="22" y="270">Views components</text><rect class="box g" x="270" y="230" width="230" height="52" rx="10"/><text x="282" y="252">core/access</text><text class="sub" x="282" y="270">token modules</text><rect class="box g" x="540" y="230" width="210" height="52" rx="10"/><text x="552" y="252">Metro DI</text><text class="sub" x="552" y="270">compile-time graph</text><path class="wire" d="M230 46 L268 46"/><path class="wire" d="M500 46 L538 46"/><path class="wire" d="M120 72 L120 128"/><path class="wire" d="M645 72 L645 128"/><path class="wire" d="M385 182 L385 228"/><path class="wire" d="M120 182 L120 228"/><path class="wire" d="M645 182 L645 228"/></svg>
+      </div>
+    </section>
+    <section>
+      <h2>Сборка и проверки</h2>
+      <p>Сборка, тесты, Android Lint и detekt — цели Bazel. В CI APK, тесты и линт идут параллельными job’ами. Релизную подпись получает только сборка, у которой изменился реальный вход приложения.</p>
+    </section>
+    <section>
+      <h2>Исходники</h2>
+      <ul class="src">
+        <li><a href="https://github.com/proflyder/monorepo/tree/develop/projects/mobile/android" target="_blank" rel="noopener">projects/mobile/android</a><span>приложение, README с архитектурой</span></li>
+        <li><a href="https://github.com/proflyder/monorepo/tree/develop/projects/mobile/android/core" target="_blank" rel="noopener">projects/mobile/android/core</a><span>общие модули</span></li>
+        <li><a href="https://github.com/proflyder/monorepo/tree/develop/projects/mobile/android/features" target="_blank" rel="noopener">projects/mobile/android/features</a><span>фичи api/impl</span></li>
+      </ul>
+    </section>
+    <p class="next">Назад к <a href="../">списку разборов</a>.</p>
+  </article>
+
+  <article class="page" lang="en" data-block="en">
+    <header>
+      <p class="kicker">projects/mobile/android · Kotlin · Bazel · Metro</p>
+      <h1>Home for Android</h1>
+      <p class="lead">The app I use to run my home server: alarms, timers and reminders, music on the speaker, chat with the assistant, scenarios and system status. The server executes schedules; the phone manages its state and can be one more notification channel.</p>
+    </header>
+    <dl class="facts">
+      <div><dt>18</dt><dd>features, each split into api and impl</dd></div>
+      <div><dt>~50k</dt><dd>lines of Kotlin</dd></div>
+      <div><dt>326</dt><dd>test files</dd></div>
+      <div><dt>1</dt><dd>Activity, screens are Fragments</dd></div>
+    </dl>
+    <section>
+      <h2>Why a monorepo</h2>
+      <p>The app lives next to the server, so the <code>home.v1</code> contracts and the client change in one PR, and it builds with the same root Bazel as every other unit, with no separate Gradle project. UI is Android Views, DI happens at compile time.</p>
+    </section>
+    <section>
+      <h2>How it is built</h2>
+      <ul>
+        <li>The single Activity only owns the chrome. Screens are Fragments behind typed routes; a feature exposes only its <code>api</code> module.</li>
+        <li>DI is Metro, a compiler plugin: the graph is built at compile time, no reflection, no kapt.</li>
+        <li>Networking: Retrofit/OkHttp and Connect clients for the server protobuf API. The token is kept in the Keystore.</li>
+        <li>Access follows the token: the app reads <code>/v1/me</code> and hides tabs, settings and actions whose module the token lacks. On <code>403 module_forbidden</code> it refreshes access at most once per 3 seconds.</li>
+        <li>Cursor lists are assembled from shared pieces: <code>PagedList</code> owns the only <code>StateFlow</code>, the reducer is pure and tested without coroutines, undoable removal rolls back only the edited keys.</li>
+      </ul>
+      <div class="diagram" role="img" aria-label="Module diagram: app, feature api and impl, core modules for navigation, data, network, design system, access and the Metro graph">
+        <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs><rect class="box m" x="10" y="20" width="220" height="52" rx="10"/><text x="22" y="42">app</text><text class="sub" x="22" y="60">one Activity, AppGraph</text><rect class="box c" x="270" y="20" width="230" height="52" rx="10"/><text x="282" y="42">features/*/api</text><text class="sub" x="282" y="60">routes, contracts</text><rect class="box c" x="540" y="20" width="210" height="52" rx="10"/><text x="552" y="42">features/*/impl</text><text class="sub" x="552" y="60">Fragments, ViewModels</text><rect class="box a" x="10" y="130" width="220" height="52" rx="10"/><text x="22" y="152">core/navigation</text><text class="sub" x="22" y="170">typed routes, router</text><rect class="box a" x="270" y="130" width="230" height="52" rx="10"/><text x="282" y="152">core/data</text><text class="sub" x="282" y="170">PagedList, EntityStore</text><rect class="box a" x="540" y="130" width="210" height="52" rx="10"/><text x="552" y="152">core/network</text><text class="sub" x="552" y="170">Retrofit, Connect</text><rect class="box g" x="10" y="230" width="220" height="52" rx="10"/><text x="22" y="252">core/designsystem</text><text class="sub" x="22" y="270">Views components</text><rect class="box g" x="270" y="230" width="230" height="52" rx="10"/><text x="282" y="252">core/access</text><text class="sub" x="282" y="270">token modules</text><rect class="box g" x="540" y="230" width="210" height="52" rx="10"/><text x="552" y="252">Metro DI</text><text class="sub" x="552" y="270">compile-time graph</text><path class="wire" d="M230 46 L268 46"/><path class="wire" d="M500 46 L538 46"/><path class="wire" d="M120 72 L120 128"/><path class="wire" d="M645 72 L645 128"/><path class="wire" d="M385 182 L385 228"/><path class="wire" d="M120 182 L120 228"/><path class="wire" d="M645 182 L645 228"/></svg>
+      </div>
+    </section>
+    <section>
+      <h2>Build and checks</h2>
+      <p>Build, tests, Android Lint and detekt are Bazel targets. In CI the APK, tests and lint run as parallel jobs. The release signature is applied only when a real app input changed.</p>
+    </section>
+    <section>
+      <h2>Source</h2>
+      <ul class="src">
+        <li><a href="https://github.com/proflyder/monorepo/tree/develop/projects/mobile/android" target="_blank" rel="noopener">projects/mobile/android</a><span>the app, README with architecture</span></li>
+        <li><a href="https://github.com/proflyder/monorepo/tree/develop/projects/mobile/android/core" target="_blank" rel="noopener">projects/mobile/android/core</a><span>shared modules</span></li>
+        <li><a href="https://github.com/proflyder/monorepo/tree/develop/projects/mobile/android/features" target="_blank" rel="noopener">projects/mobile/android/features</a><span>features, api/impl</span></li>
+      </ul>
+    </section>
+    <p class="next">Back to <a href="../">all write-ups</a>.</p>
+  </article>
+  <script src="../../writeups/writeups.js"></script>
+</body>
+</html>
