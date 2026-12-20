@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,16 +7,25 @@
   <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=Unbounded:wght@900&display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var lang = saved || ((navigator.language || 'ru').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en');
+      document.documentElement.lang = lang === 'en' ? 'en' : 'ru';
+    })();
+  </script>
   <style>
     body { min-height: 100svh; display: grid; place-content: center; text-align: center; padding: 2rem; }
     .sign { color: #ffe3f3; text-shadow: 0 0 2px #fff, 0 0 10px var(--magenta), 0 0 28px var(--magenta); animation: dead 4s steps(1, end) infinite; }
     @keyframes dead { 0%, 100% { opacity: 1; } 71% { opacity: 0.2; } 73% { opacity: 1; } 75% { opacity: 0.3; } 77% { opacity: 1; } }
+    html[lang="ru"] [data-block="en"], html[lang="en"] [data-block="ru"] { display: none; }
     p { margin-top: 1rem; color: var(--ink-2); }
   </style>
 </head>
 <body>
   <h1 class="sign">404</h1>
-  <p>Тут темно. / Nothing lit here.</p>
+  <p><span data-block="ru" lang="ru">Тут темно.</span><span data-block="en" lang="en">Nothing lit here.</span></p>
   <p><a href="/">← proflyder.github.io</a></p>
 </body>
 </html>
