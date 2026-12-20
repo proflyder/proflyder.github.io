@@ -33,6 +33,7 @@
     <nav class="nav" aria-label="Разделы" data-i18n-aria="aria.nav">
       <a href="#stack" data-i18n="nav.stack">Стек</a>
       <a href="#monorepo" data-i18n="nav.monorepo">Монорепо</a>
+      <a href="writeups/" data-i18n="nav.writeups">Разборы</a>
       <a href="#work" data-i18n="nav.work">Проекты</a>
       <a href="#repos" data-i18n="nav.repos">Репозитории</a>
       <a href="#life" data-i18n="nav.life">Вне работы</a>
@@ -52,7 +53,7 @@
         <h1 class="sign" data-i18n-split="handle">Proflyder</h1>
         <div class="plate">
         <p class="role"><span class="who" data-i18n="name">Станислав</span><span class="sep" aria-hidden="true">/</span><span data-i18n="role">Платформенный инженер</span></p>
-        <p class="bio" data-i18n="bio">Около 8 лет в разработке, из них почти 6 — коммерческий Android. Последние пару лет занимаюсь инфраструктурой, платформой и DevOps. Берусь за интересные задачи независимо от платформы и языка.</p>
+        <p class="bio" data-i18n="bio">Около 8 лет в разработке, из них почти 6 — коммерческий Android. Последние пару лет занимаюсь инфраструктурой, платформой и DevOps. Платформа и язык для меня вторичны, важнее сама задача.</p>
         <p class="route" aria-label="android, платформа, что угодно" data-i18n-aria="aria.route">
           <span>android</span><i aria-hidden="true"></i><span>platform</span><i aria-hidden="true"></i><span>anything</span>
         </p>
@@ -112,6 +113,17 @@
         <li><h3 data-i18n="part.servicesh">Сервисы</h3><p data-i18n="part.services">scheduler, mcp-gateway, secrets-gateway, voice-proxy, intercom, currency-bot и другие.</p><small>Rust · Tokio · Axum · gRPC</small></li>
         <li><h3 data-i18n="part.neth">Сеть</h3><p data-i18n="part.net">Свой VPN, сегментация и доступ снаружи через Cloudflare.</p><small>WireGuard · ocserv · Cloudflare</small></li>
       </ul>
+    </section>
+
+    <section class="block" id="writeups" aria-labelledby="writeups-h">
+      <h2 id="writeups-h" data-i18n="wu.h">Разборы</h2>
+      <p class="lead" data-i18n="wu.lead">Свои проекты из монорепо: как они устроены и почему так.</p>
+      <ul class="parts">
+        <li><h3><a href="writeups/bulb/">Bulb</a></h3><p data-i18n="wu.bulb">Визуализация музыки: одно ядро на Rust для браузера, Windows, Android и C.</p><small>Rust · WGSL · Wasm</small></li>
+        <li><h3><a href="writeups/bulb-engine/" data-i18n="wu.engine.t">Движок обоев</a></h3><p data-i18n="wu.engine">Bulb, свои WGSL-шейдеры и пакеты обоев, выбор по экрану, самообновление с проверкой Sigstore.</p><small>Rust · wgpu · Sigstore</small></li>
+        <li><h3><a href="writeups/home-android/" data-i18n="wu.homeh">Home для Android</a></h3><p data-i18n="wu.home">Клиент домашнего сервера на Bazel, Views и Metro DI.</p><small>Kotlin · Bazel · Metro</small></li>
+      </ul>
+      <p class="note wu-all"><a href="writeups/" data-i18n="wu.all">Все разборы</a></p>
     </section>
 
     <section class="block" id="work" aria-labelledby="work-h">

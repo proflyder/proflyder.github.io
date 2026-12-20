@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru" data-title-ru="Разборы проектов · Proflyder" data-title-en="Project write-ups · Proflyder" data-desc-ru="Разборы своих проектов из монорепо: Bulb, нативный движок обоев, Android-клиент Home." data-desc-en="Write-ups of my own projects from the monorepo: Bulb, the native wallpaper engine, the Home Android client.">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Разборы проектов · Proflyder</title>
+  <meta name="description" content="Разборы своих проектов из монорепо: Bulb, нативный движок обоев, Android-клиент Home.">
+  <meta name="theme-color" content="#0c0824">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../writeups/writeups.css">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang'), saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var lang = q || saved || ((navigator.language || 'ru').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en');
+      document.documentElement.lang = lang === 'en' ? 'en' : 'ru';
+    })();
+  </script>
+</head>
+<body>
+  <nav class="tools" aria-label="Навигация" data-aria-ru="Навигация" data-aria-en="Navigation">
+    <a class="back" href="../"><span data-block="ru">← proflyder.dev</span><span data-block="en">← proflyder.dev</span></a>
+    <div class="lang" role="group" aria-label="Язык" data-aria-ru="Язык" data-aria-en="Language">
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </nav>
+
+  <article class="page" lang="ru" data-block="ru">
+    <header>
+      <p class="kicker">github.com/proflyder/monorepo</p>
+      <h1>Разборы</h1>
+      <p class="lead">Проекты из моего монорепо, которые я придумал и написал сам. Цифры взяты из исходников и документации репозитория, картинки сняты с работающего кода.</p>
+    </header>
+    <ul class="cards">
+      <li>
+        <a href="bulb/" tabindex="-1" aria-hidden="true"><img src="img/bulb-preview.jpg" alt="" loading="lazy"></a>
+        <div><h3><a href="bulb/">Bulb</a></h3><p>Библиотека визуализации музыки: одно ядро на Rust для браузера, Windows, Android и C.</p><small>Rust · WGSL · Wasm · JNI</small></div>
+      </li>
+      <li>
+        <a href="bulb-engine/" tabindex="-1" aria-hidden="true"><img src="img/engine-snapshot.jpg" alt="" loading="lazy"></a>
+        <div><h3><a href="bulb-engine/">Движок обоев</a></h3><p>Обои для Windows и macOS: ядро без Bulb, пакеты обоев на WGSL с горячей перезагрузкой, выбор по экрану, самообновление с проверкой Sigstore.</p><small>Rust · wgpu · WGSL · Sigstore</small></div>
+      </li>
+      <li>
+        <a href="home-android/" tabindex="-1" aria-hidden="true"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="#2de2e6" stroke-width="2" stroke-linecap="round"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 37h6"/></svg></span></a>
+        <div><h3><a href="home-android/">Home для Android</a></h3><p>Клиент домашнего сервера: Bazel вместо Gradle, Views, Metro DI, 18 фич с api и impl.</p><small>Kotlin · Bazel · Metro</small></div>
+      </li>
+    </ul>
+  </article>
+
+  <article class="page" lang="en" data-block="en">
+    <header>
+      <p class="kicker">github.com/proflyder/monorepo</p>
+      <h1>Write-ups</h1>
+      <p class="lead">Projects from my monorepo that I designed and wrote myself. Numbers come from the source and the repository docs; images come from the running code.</p>
+    </header>
+    <ul class="cards">
+      <li>
+        <a href="bulb/" tabindex="-1" aria-hidden="true"><img src="img/bulb-preview.jpg" alt="" loading="lazy"></a>
+        <div><h3><a href="bulb/">Bulb</a></h3><p>A music visualization library: one Rust core for the browser, Windows, Android and C.</p><small>Rust · WGSL · Wasm · JNI</small></div>
+      </li>
+      <li>
+        <a href="bulb-engine/" tabindex="-1" aria-hidden="true"><img src="img/engine-snapshot.jpg" alt="" loading="lazy"></a>
+        <div><h3><a href="bulb-engine/">Wallpaper engine</a></h3><p>Wallpapers for Windows and macOS: a core without Bulb, WGSL wallpaper packages with hot reload, per-screen choice, self-update with Sigstore verification.</p><small>Rust · wgpu · WGSL · Sigstore</small></div>
+      </li>
+      <li>
+        <a href="home-android/" tabindex="-1" aria-hidden="true"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="#2de2e6" stroke-width="2" stroke-linecap="round"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 37h6"/></svg></span></a>
+        <div><h3><a href="home-android/">Home for Android</a></h3><p>A home server client: Bazel instead of Gradle, Views, Metro DI, 18 features with api and impl.</p><small>Kotlin · Bazel · Metro</small></div>
+      </li>
+    </ul>
+  </article>
+  <script src="../writeups/writeups.js"></script>
+</body>
+</html>
