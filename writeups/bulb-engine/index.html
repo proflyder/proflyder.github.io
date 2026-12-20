@@ -60,7 +60,7 @@
     <section>
       <h2>Шейдерные обои</h2>
       <p>Обои <code>shader</code> принимают фрагментный шейдер WGSL с точкой входа <code>fs_main</code>. Ядро ставит перед ним пролог: полноэкранный треугольник, uniform <code>wallpaper</code> с разрешением, временем, DPR, уровнями, <code>beat</code>, прогрессом трека, цветом акцента и 64 полосами, плюс функцию <code>band(i)</code>.</p>
-      <p>Если файл не читается или wgpu не принимает шейдер, ошибка уходит в лог, а на экране остаются встроенные обои. Сломанный шейдер не оставляет пустой рабочий стол.</p>
+      <p>Если файл не читается или wgpu не принимает шейдер, ошибка уходит в лог, а на экране остаются встроенные обои.</p>
       <figure>
         <img src="../img/engine-shader.jpg" alt="Встроенные обои shader (default.wgsl) в тишине, тот же движок. Справа HUD без данных сервера." loading="lazy">
         <figcaption>Встроенные обои shader (default.wgsl) в тишине, тот же движок. Справа HUD без данных сервера.</figcaption>
@@ -122,7 +122,7 @@
     <section>
       <h2>Shader wallpapers</h2>
       <p>The <code>shader</code> wallpaper takes a WGSL fragment shader with an <code>fs_main</code> entry point. The core prepends a prelude: a fullscreen triangle, a <code>wallpaper</code> uniform with resolution, time, DPR, levels, <code>beat</code>, track progress, accent colour and the 64 bands, and a <code>band(i)</code> helper.</p>
-      <p>If the file cannot be read or wgpu rejects the shader, the error goes to the log and the built-in wallpaper stays on screen. A broken shader never leaves an empty desktop.</p>
+      <p>If the file cannot be read or wgpu rejects the shader, the error goes to the log and the built-in wallpaper stays on screen.</p>
       <figure>
         <img src="../img/engine-shader.jpg" alt="The built-in shader wallpaper (default.wgsl) in silence, same engine. The HUD on the right has no server data." loading="lazy">
         <figcaption>The built-in shader wallpaper (default.wgsl) in silence, same engine. The HUD on the right has no server data.</figcaption>

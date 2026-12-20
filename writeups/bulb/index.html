@@ -60,8 +60,8 @@
     <section>
       <h2>Решения</h2>
       <ul>
-        <li>Уровень берётся как RMS после удаления постоянной составляющей, до нормализации спектра. Иначе тихая и громкая музыка выглядят одинаково.</li>
-        <li>Отклик на тихий звук — одна непрерывная кривая <code>1 + 99·k·x / (1 + (k−1)·x)</code> с наклоном k от 1 до 20 (по умолчанию 9). Нет точки переключения, на которой картинка дёргается.</li>
+        <li>Уровень берётся как RMS после удаления постоянной составляющей, до нормализации спектра. Если брать его после нормализации, тихая и громкая музыка выглядят одинаково.</li>
+        <li>Отклик на тихий звук — одна непрерывная кривая <code>1 + 99·k·x / (1 + (k−1)·x)</code> с наклоном k от 1 до 20 (по умолчанию 9). Точки переключения, на которой картинка дёргалась бы, нет.</li>
         <li>Громкость меняет скорость течения и силу деформации, но не прозрачность сцены. В тишине фаза продолжает двигаться.</li>
         <li>У стиля есть проверяемый контрольный жест: два удара через 180 мс сходятся в одной световой дуге через 280 мс от первого. Это проверяется по кадрам.</li>
         <li>Повторяемость: после смены масштаба 100/75/150/100% кадр на 1,06 с совпал по числу ярких пикселей и сумме RGB.</li>
@@ -110,9 +110,9 @@
     <section>
       <h2>Decisions</h2>
       <ul>
-        <li>Level is RMS after removing DC offset, taken before spectrum normalisation. Otherwise quiet and loud music look the same.</li>
+        <li>Level is RMS after removing DC offset, taken before spectrum normalisation. Taken after normalisation, quiet and loud music would look the same.</li>
         <li>Response to quiet sound is one continuous curve <code>1 + 99·k·x / (1 + (k−1)·x)</code> with slope k from 1 to 20 (default 9). There is no switch point where the picture jumps.</li>
-        <li>Volume changes flow speed and deformation strength, never scene opacity. In silence the phase keeps moving.</li>
+        <li>Volume changes flow speed and deformation strength; scene opacity stays the same. In silence the phase keeps moving.</li>
         <li>The style has a testable reference gesture: two hits 180 ms apart meet in one light arc 280 ms after the first. It is checked frame by frame.</li>
         <li>Repeatability: after scaling 100/75/150/100%, the frame at 1.06 s matched in bright pixel count and RGB sum.</li>
       </ul>
