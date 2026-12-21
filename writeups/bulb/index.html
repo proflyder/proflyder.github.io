@@ -33,7 +33,7 @@
     <header>
       <p class="kicker">solutions/bulb · Rust · WGSL · Wasm</p>
       <h1>Bulb</h1>
-      <p class="lead">Библиотека визуализации музыки. Звук вдавливает край прозрачной капли, по складке бежит свет, изнанка медленно меняет цвет. Одно ядро на Rust рисует это в браузере, на Windows, на Android и в нативных обоях.</p>
+      <p class="lead">Библиотека визуализации музыки. Звук вдавливает край прозрачной капли, по складке бежит свет, изнанка медленно меняет цвет. Одно ядро на Rust рисует это в браузере, на Windows и на Android.</p>
     </header>
     <dl class="facts">
       <div><dt>10 мс</dt><dd>шаг анализа звука</dd></div>
@@ -44,11 +44,7 @@
     <figure class="bulb-orb">
       <img src="orb/still.webp" alt="Bulb в покое: капля без звука" width="480" height="480" loading="lazy">
       <canvas width="480" height="480" aria-hidden="true"></canvas>
-      <figcaption>Живой Bulb: тот же Wasm и шейдер, что в обоях, без звука, только дыхание в покое.</figcaption>
-    </figure>
-    <figure>
-      <img src="../img/engine-snapshot.jpg" alt="Кадр движка, режим snapshot, 1920×1080, без звука. Рендер на этом Mac, уменьшен до 1600 px." loading="lazy">
-      <figcaption>Кадр движка, режим snapshot, 1920×1080, без звука. Рендер на этом Mac, уменьшен до 1600 px.</figcaption>
+      <figcaption>Живой Bulb без звука: так капля дышит в тишине.</figcaption>
     </figure>
     <section>
       <h2>Что это</h2>
@@ -59,7 +55,7 @@
       <h2>Устройство</h2>
       <p>Ядро — крейт <code>bulb</code>: <code>Analyzer</code> режет звук на шаги по 10 мс и считает уровень, <code>Scene</code> держит состояние движения, материалы написаны на WGSL. Поверх ядра — Wasm-мост для браузера, C ABI для чужих хостов и JNI-слой для Android. Android-библиотека собирается из исходников через Bazel, готовых <code>.a</code> в Git нет.</p>
       <div class="diagram" role="img" aria-label="Схема: звук идёт в Analyzer, затем в Scene и шейдеры, оттуда в веб-плеер, Windows-хост, C ABI, Android и нативный движок">
-        <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs><rect class="box c" x="10" y="20" width="170" height="52" rx="10"/><text x="22" y="42">PCM / features</text><text class="sub" x="22" y="60">mic, loopback, file</text><rect class="box c" x="10" y="120" width="170" height="52" rx="10"/><text x="22" y="142">Analyzer</text><text class="sub" x="22" y="160">10 ms step, level</text><rect class="box m" x="250" y="70" width="200" height="52" rx="10"/><text x="262" y="92">Scene</text><text class="sub" x="262" y="110">motion state, slope k</text><rect class="box m" x="250" y="170" width="200" height="52" rx="10"/><text x="262" y="192">WGSL</text><text class="sub" x="262" y="210">tide · ribbon · spill</text><rect class="box a" x="530" y="10" width="220" height="46" rx="10"/><text x="542" y="32">Web player / widget</text><text class="sub" x="542" y="50">Wasm + WebGL2</text><rect class="box a" x="530" y="70" width="220" height="46" rx="10"/><text x="542" y="92">Windows host</text><text class="sub" x="542" y="110">wgpu, process loopback</text><rect class="box a" x="530" y="130" width="220" height="46" rx="10"/><text x="542" y="152">C ABI 1</text><text class="sub" x="542" y="170">include/bulb.h</text><rect class="box a" x="530" y="190" width="220" height="46" rx="10"/><text x="542" y="212">Android</text><text class="sub" x="542" y="230">JNI, Motion, BulbLayer</text><rect class="box g" x="530" y="250" width="220" height="46" rx="10"/><text x="542" y="272">bulb-engine</text><text class="sub" x="542" y="290">wallpaper engine</text><path class="wire" d="M95 72 L95 118"/><path class="wire" d="M180 146 L248 100"/><path class="wire" d="M350 122 L350 168"/><path class="wire" d="M450 96 L528 33"/><path class="wire" d="M450 96 L528 93"/><path class="wire" d="M450 96 L528 153"/><path class="wire" d="M450 96 L528 213"/><path class="wire" d="M450 196 L528 272"/></svg>
+        <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs><rect class="box c" x="10" y="20" width="170" height="52" rx="10"/><text x="22" y="42">PCM / features</text><text class="sub" x="22" y="60">mic, loopback, file</text><rect class="box c" x="10" y="120" width="170" height="52" rx="10"/><text x="22" y="142">Analyzer</text><text class="sub" x="22" y="160">10 ms step, level</text><rect class="box m" x="250" y="70" width="200" height="52" rx="10"/><text x="262" y="92">Scene</text><text class="sub" x="262" y="110">motion state, slope k</text><rect class="box m" x="250" y="170" width="200" height="52" rx="10"/><text x="262" y="192">WGSL</text><text class="sub" x="262" y="210">tide · ribbon · spill</text><rect class="box a" x="530" y="10" width="220" height="46" rx="10"/><text x="542" y="32">Web player / widget</text><text class="sub" x="542" y="50">Wasm + WebGL2</text><rect class="box a" x="530" y="70" width="220" height="46" rx="10"/><text x="542" y="92">Windows host</text><text class="sub" x="542" y="110">wgpu, process loopback</text><rect class="box a" x="530" y="130" width="220" height="46" rx="10"/><text x="542" y="152">C ABI 1</text><text class="sub" x="542" y="170">include/bulb.h</text><rect class="box a" x="530" y="190" width="220" height="46" rx="10"/><text x="542" y="212">Android</text><text class="sub" x="542" y="230">JNI, Motion, BulbLayer</text><path class="wire" d="M95 72 L95 118"/><path class="wire" d="M180 146 L248 100"/><path class="wire" d="M350 122 L350 168"/><path class="wire" d="M450 96 L528 33"/><path class="wire" d="M450 96 L528 93"/><path class="wire" d="M450 96 L528 153"/><path class="wire" d="M450 96 L528 213"/></svg>
       </div>
     </section>
     <section>
@@ -88,7 +84,7 @@
     <header>
       <p class="kicker">solutions/bulb · Rust · WGSL · Wasm</p>
       <h1>Bulb</h1>
-      <p class="lead">A music visualization library. Sound presses the edge of a translucent drop, light runs along a fold, the inner side slowly changes colour. One Rust core draws it in the browser, on Windows, on Android and as a native wallpaper.</p>
+      <p class="lead">A music visualization library. Sound presses the edge of a translucent drop, light runs along a fold, the inner side slowly changes colour. One Rust core draws it in the browser, on Windows and on Android.</p>
     </header>
     <dl class="facts">
       <div><dt>10 ms</dt><dd>audio analysis step</dd></div>
@@ -99,11 +95,7 @@
     <figure class="bulb-orb">
       <img src="orb/still.webp" alt="Bulb at rest: the drop with no audio" width="480" height="480" loading="lazy">
       <canvas width="480" height="480" aria-hidden="true"></canvas>
-      <figcaption>Live Bulb: the same Wasm and shader as the wallpaper, no audio, just the idle breathing.</figcaption>
-    </figure>
-    <figure>
-      <img src="../img/engine-snapshot.jpg" alt="An engine frame from snapshot mode, 1920×1080, no audio. Rendered on a Mac, scaled to 1600 px." loading="lazy">
-      <figcaption>An engine frame from snapshot mode, 1920×1080, no audio. Rendered on a Mac, scaled to 1600 px.</figcaption>
+      <figcaption>Live Bulb with no audio: this is how the drop breathes in silence.</figcaption>
     </figure>
     <section>
       <h2>What it is</h2>
@@ -114,7 +106,7 @@
       <h2>How it is built</h2>
       <p>The core is the <code>bulb</code> crate: <code>Analyzer</code> cuts audio into 10 ms steps and measures level, <code>Scene</code> holds the motion state, materials are WGSL. On top sit a Wasm bridge for the browser, a C ABI for foreign hosts and a JNI layer for Android. The Android library builds from source with Bazel; no prebuilt <code>.a</code> files in Git.</p>
       <div class="diagram" role="img" aria-label="Diagram: audio goes to the Analyzer, then to Scene and shaders, then to the web player, Windows host, C ABI, Android and the native engine">
-        <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs><rect class="box c" x="10" y="20" width="170" height="52" rx="10"/><text x="22" y="42">PCM / features</text><text class="sub" x="22" y="60">mic, loopback, file</text><rect class="box c" x="10" y="120" width="170" height="52" rx="10"/><text x="22" y="142">Analyzer</text><text class="sub" x="22" y="160">10 ms step, level</text><rect class="box m" x="250" y="70" width="200" height="52" rx="10"/><text x="262" y="92">Scene</text><text class="sub" x="262" y="110">motion state, slope k</text><rect class="box m" x="250" y="170" width="200" height="52" rx="10"/><text x="262" y="192">WGSL</text><text class="sub" x="262" y="210">tide · ribbon · spill</text><rect class="box a" x="530" y="10" width="220" height="46" rx="10"/><text x="542" y="32">Web player / widget</text><text class="sub" x="542" y="50">Wasm + WebGL2</text><rect class="box a" x="530" y="70" width="220" height="46" rx="10"/><text x="542" y="92">Windows host</text><text class="sub" x="542" y="110">wgpu, process loopback</text><rect class="box a" x="530" y="130" width="220" height="46" rx="10"/><text x="542" y="152">C ABI 1</text><text class="sub" x="542" y="170">include/bulb.h</text><rect class="box a" x="530" y="190" width="220" height="46" rx="10"/><text x="542" y="212">Android</text><text class="sub" x="542" y="230">JNI, Motion, BulbLayer</text><rect class="box g" x="530" y="250" width="220" height="46" rx="10"/><text x="542" y="272">bulb-engine</text><text class="sub" x="542" y="290">wallpaper engine</text><path class="wire" d="M95 72 L95 118"/><path class="wire" d="M180 146 L248 100"/><path class="wire" d="M350 122 L350 168"/><path class="wire" d="M450 96 L528 33"/><path class="wire" d="M450 96 L528 93"/><path class="wire" d="M450 96 L528 153"/><path class="wire" d="M450 96 L528 213"/><path class="wire" d="M450 196 L528 272"/></svg>
+        <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs><rect class="box c" x="10" y="20" width="170" height="52" rx="10"/><text x="22" y="42">PCM / features</text><text class="sub" x="22" y="60">mic, loopback, file</text><rect class="box c" x="10" y="120" width="170" height="52" rx="10"/><text x="22" y="142">Analyzer</text><text class="sub" x="22" y="160">10 ms step, level</text><rect class="box m" x="250" y="70" width="200" height="52" rx="10"/><text x="262" y="92">Scene</text><text class="sub" x="262" y="110">motion state, slope k</text><rect class="box m" x="250" y="170" width="200" height="52" rx="10"/><text x="262" y="192">WGSL</text><text class="sub" x="262" y="210">tide · ribbon · spill</text><rect class="box a" x="530" y="10" width="220" height="46" rx="10"/><text x="542" y="32">Web player / widget</text><text class="sub" x="542" y="50">Wasm + WebGL2</text><rect class="box a" x="530" y="70" width="220" height="46" rx="10"/><text x="542" y="92">Windows host</text><text class="sub" x="542" y="110">wgpu, process loopback</text><rect class="box a" x="530" y="130" width="220" height="46" rx="10"/><text x="542" y="152">C ABI 1</text><text class="sub" x="542" y="170">include/bulb.h</text><rect class="box a" x="530" y="190" width="220" height="46" rx="10"/><text x="542" y="212">Android</text><text class="sub" x="542" y="230">JNI, Motion, BulbLayer</text><path class="wire" d="M95 72 L95 118"/><path class="wire" d="M180 146 L248 100"/><path class="wire" d="M350 122 L350 168"/><path class="wire" d="M450 96 L528 33"/><path class="wire" d="M450 96 L528 93"/><path class="wire" d="M450 96 L528 153"/><path class="wire" d="M450 96 L528 213"/></svg>
       </div>
     </section>
     <section>
